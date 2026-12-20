@@ -160,7 +160,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .reader-surface,.editor-surface,.inner-page{overscroll-behavior-y:contain}
 }
 @media(max-width:759px){
- .screen{height:clamp(515px,calc(100svh - 145px),690px);min-height:0}
+ body{--top-space:max(10px,env(safe-area-inset-top));--bottom-space:max(8px,env(safe-area-inset-bottom));padding-block:var(--top-space) var(--bottom-space)}
+ .app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);height:calc(100vh - 18px);height:calc(100dvh - var(--top-space) - var(--bottom-space))}
+ .app .mast{margin-bottom:9px}
+ .app .outside{margin-top:8px}
+ .app .console{min-height:0}
+ .app .screen{height:100%;min-height:0}
+}
+@media(max-width:759px) and (max-height:610px){
+ .app .screen-head,.app .screen-foot{height:43px;min-height:43px}
+ .app .mast{margin-bottom:6px}
+ .app .outside{margin-top:5px}
+ .app .menu-surface .start-menu{gap:4px}
+ .app #start .choice:not(.save){min-height:39px}
+}
+@media(max-width:759px) and (max-height:535px){
+ .app{min-height:515px}
 }
 /* Keep the menu between the header and footer even with enlarged text. */
 #start .menu-surface{overflow-y:auto;align-items:flex-start;padding-block:12px}
