@@ -94,6 +94,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #dex .thumb-button{position:relative;flex-shrink:0;min-width:0;min-height:0;--thumb-inset:14px}
 #dex .thumb-button img{position:absolute;inset:var(--thumb-inset);width:calc(100% - var(--thumb-inset)*2);height:calc(100% - var(--thumb-inset)*2);min-width:0;min-height:0;object-fit:contain;object-position:center}
 @media(max-width:759px){#dex .thumb-button{--thumb-inset:9px}}
+
+/* Keyboard focus follows the record silhouette instead of the button rectangle. */
+#dex .entry:focus-visible{outline:none}
+#dex .entry:focus-visible:before{outline:2px solid #496f73;outline-offset:-4px}
 </style></head><body>
 <div class="app"><header class="mast"><div class="brand"><span>#</span>random-doo</div><span class="edition">D/P</span></header><div class="console"><main class="screen" id="screen">
 <section class="view" id="start"><header class="screen-head"><h1 class="head-title">메뉴</h1><span class="head-side">진서</span></header><div class="surface menu-surface"><nav class="start-menu" aria-label="시작 메뉴"><button class="choice save selected" data-action="continue" aria-current="true"><span class="save-title">모험을 계속한다</span><span class="save-grid"><span>주인공 <b>진서</b></span><span>플레이 시간 <b id="elapsed-days" title="2002년 2월 10일부터 오늘(한국시간)까지 지난 일수"></b></span><span>기록 <b id="note-count">7개</b></span></span></button><button class="choice" data-action="editor">새로운 모험을 시작한다</button><button class="choice" data-action="profile">기록자 카드</button><button class="choice" data-action="logs">로그</button></nav></div><footer class="screen-foot"><span></span><button class="action" id="menu-confirm"><span class="key" aria-hidden="true">A</span>결정</button></footer></section>
