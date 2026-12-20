@@ -783,6 +783,7 @@ function attachReply(row,item,post,generation){
   actions.append(remove);
   return;
  }
+ if(post==='guestbook'){actions.append(remove);return}
  const reply=commentElement('button','Reply','reply-open');
  reply.type='button';reply.setAttribute('aria-expanded','false');actions.append(reply,remove);
  reply.onclick=()=>{
