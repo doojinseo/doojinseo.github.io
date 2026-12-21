@@ -18,10 +18,10 @@ const menu=q('.start-menu')
 menu.insertAdjacentHTML('beforeend','<button class="choice" data-action="logs"></button>')
 menu.append(q('[data-action=profile]'),q('[data-action=logs]'),q('[data-action=editor]'))
 for(const b of menu.children){
- const [name]=labels[b.dataset.action],dir=name.endsWith('/')
+ const [name,info]=labels[b.dataset.action],dir=name.endsWith('/')
  for(const child of [...b.children])child.hidden=true
  for(const n of [...b.childNodes])if(n.nodeType===3)n.remove()
- b.insertAdjacentHTML('beforeend','<small>'+(dir?'drwxr-xr-x':'-rw-r--r--')+'</small><span>jinseo</span><time>—</time><b class="'+(dir?'dir':'')+'">'+name+'</b>')
+ b.insertAdjacentHTML('beforeend','<small>'+(dir?'drwxr-xr-x':'-rw-r--r--')+'</small><b class="'+(dir?'dir':'')+'">'+name+'</b><span>'+info+'</span>')
  b.setAttribute('aria-label',name);b.onclick=()=>activate(b.dataset.action)
 }
 const prompt='<b class="user"></b><span>:</span><strong>~</strong>$ '
@@ -35,42 +35,14 @@ const paths={start:'~',dex:'~/journal',article:'~/journal',profile:'~/about.md',
 function sync(){
  const path=paths[view]||'~'
  q('.brand').textContent=(cloudOwner?'jinseo':'guest')+'@jinseo: '+path
- if(view==='start')refreshDates()
+ 
  for(const b of document.querySelectorAll('.user'))b.textContent=(cloudOwner?'jinseo':'guest')+'@jinseo'
  $('path').textContent=path; q('#shell strong').textContent=path
 
  app.dataset.page=view
  if(view==='editor'&&photoPreview.hidden)$('toggle-body-preview').click()
 }
-﻿const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'short',day:'2-digit'})
-function stamp(action,dates){
- const node=menu.querySelector('[data-action="'+action+'"] time')
- const ms=Math.max(...dates.filter(Boolean).map(v=>new Date(v).getTime()).filter(Number.isFinite))
- if(!Number.isFinite(ms)){node.textContent='—';node.removeAttribute('datetime');node.title='Date unavailable';return}
- node.dateTime=new Date(ms).toISOString();node.textContent=fmt.format(ms);node.title=new Date(ms).toLocaleString('en-US',{timeZone:'Asia/Seoul'})+' KST'
-}
-function posts(){
- const live=notes.filter(n=>n.cloud&&n.status==='published')
- const modified=n=>n.updated||n.created||n.iso
- stamp('continue',live.map(modified))
- stamp('jukebox',live.filter(n=>n.body.split(/\r?\n/).some(line=>line.trim().startsWith('https://')&&parseMusicURL(line.trim()))).map(modified))
- stamp('editor',notes.filter(n=>n.status==='draft').map(modified))
-}
-function profile(){stamp('profile',[window.profileDate])}
-window.addEventListener('shellposts',posts)
-window.addEventListener('shellprofile',profile)
-let requestId=0
-async function refreshDates(){
- posts();profile();stamp('logs',logEvents().map(e=>e.date))
- const id=++requestId
- try{
- const args={p_post_id:'guestbook',p_offset:0}
- const rows=await commentRPC('blog_threads',args).catch(e=>{if(String(e.message).includes('PGRST202'))return commentRPC('blog_comments_list',args);throw e})
- if(id===requestId)stamp('guestbook',rows.map(r=>r.created_at))
- }catch{}
-}
-
-const old=renderView;renderView=function(...args){old(...args);out.hidden=true;app.classList.remove('cleared');sync()}
+﻿const old=renderView;renderView=function(...args){old(...args);out.hidden=true;app.classList.remove('cleared');sync()}
 new MutationObserver(sync).observe($('main-auth'),{childList:true,characterData:true})
 sync()
 function time(){$('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'})+' KST'}
