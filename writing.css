@@ -46,3 +46,13 @@
 #term .app:has(#writing.focused) #editor .editor-surface{overflow:hidden}
 #term #editor #writing.focused{background:var(--base)}
 #term #editor #writing.focused #formatting{flex-wrap:wrap}
+#term .app :is(#post-body,#body-preview) pre,
+#term .app :is(#post-body,#body-preview) pre code{
+ white-space:pre;overflow-wrap:normal;word-break:normal;tab-size:4;
+ font:15px/1.6 var(--mono);background:var(--bar);color:var(--fg)
+}
+#term .app :is(#post-body,#body-preview) pre{
+ box-sizing:border-box;min-width:0;max-width:100%;overflow-x:auto;
+ overscroll-behavior-x:contain;padding:14px 16px;border:1px solid var(--line);border-radius:6px
+}
+#term .app :is(#post-body,#body-preview) pre code{padding:0;background:transparent}
