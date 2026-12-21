@@ -134,7 +134,7 @@ function renderActivity(){
  lastDay=today;dirty=false
  const day=86400000,end=Date.parse(today),start=end-364*day,offset=new Date(start).getUTCDay()
  const counts=new Map()
- for(const p of notes)if(p.cloud&&p.status==='published')counts.set(p.iso,(counts.get(p.iso)||0)+1)
+ for(const p of notes)if(isVisibleEntry(p))counts.set(p.iso,(counts.get(p.iso)||0)+1)
  grid.replaceChildren()
  let total=0,days=0
  function cell(col,row,text){
