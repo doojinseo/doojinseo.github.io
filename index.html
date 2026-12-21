@@ -626,25 +626,6 @@ function selectMenu(i){if(choices[i]?.hidden)i=0;menuSelected=Math.max(0,Math.mi
 function updateHome(){document.getElementById('elapsed-days').textContent=new Intl.NumberFormat('en-US').format(elapsedDays())+' days';document.getElementById('note-count').textContent=notes.length+'';document.getElementById('profile-count').textContent=notes.length+'';document.getElementById('records-count').textContent=notes.length+''}
 const nativeList=matchMedia('all');
 const journalMobile=matchMedia('(max-width:759px)');
-let journalTouch=null;
-entries.addEventListener('touchstart',e=>{
- journalTouch=null;
- if(!journalMobile.matches||e.touches.length!==1)return;
- const t=e.touches[0];
- journalTouch={x:t.clientX,y:t.clientY,index:selected};
-},{passive:true});
-entries.addEventListener('touchcancel',()=>journalTouch=null,{passive:true});
-entries.addEventListener('touchend',e=>{
- const start=journalTouch;
- journalTouch=null;
- if(!start||view!=='dex'||start.index!==selected)return;
- const t=e.changedTouches[0],dy=start.y-t.clientY;
- if(Math.abs(dy)<16||Math.abs(dy)<=Math.abs(t.clientX-start.x))return;
- const next=selected+Math.sign(dy),row=entries.children[next];
- if(!row)return;
- const top=entries.scrollTop,bottom=top+entries.clientHeight;
- if(row.offsetTop+row.offsetHeight>top&&row.offsetTop<bottom)select(next,false);
-},{passive:true});
 let listTarget=null,listFrame=0;
 function mobileSelect(i,follow){
  const old=entries.querySelector('.entry.selected'),active=entries.children[i];
@@ -669,12 +650,22 @@ function followList(){
  if(max<=0||Math.abs(top-listTarget)<1&&listTarget!==null)return;
  listTarget=null;
  if(journalMobile.matches){
-  // During momentum scrolling, follow only when the active row leaves the viewport.
-  const rows=entries.children,bottom=top+entries.clientHeight;
-  let i=selected;
-  while(i<rows.length-1&&rows[i].offsetTop+rows[i].offsetHeight<=top)i++;
-  while(i>0&&rows[i].offsetTop>=bottom)i--;
-  if(i!==selected)select(i,false);
+  const rows=entries.children,last=rows.length-1,h=entries.clientHeight;
+  const y=Math.max(0,Math.min(top,max));
+  const center=i=>rows[i].offsetTop+rows[i].offsetHeight/2;
+  // Move the selection point from the first row to mid-screen, then to the last row.
+  // On short lists the two transition regions meet halfway.
+  const edge=Math.min(h/2,max/2);
+  let target=y+h/2;
+  if(y<edge)target+=(center(0)-h/2)*(1-y/edge);
+  else if(max-y<edge)target+=(center(last)-max-h/2)*(1-(max-y)/edge);
+  let lo=0,hi=last;
+  while(lo<hi){
+   const mid=(lo+hi)>>1;
+   if(target<(center(mid)+center(mid+1))/2)hi=mid;
+   else lo=mid+1;
+  }
+  if(lo!==selected)select(lo,false);
   return;
  }
  const row=entries.firstElementChild.offsetHeight;
