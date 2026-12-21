@@ -5,7 +5,6 @@
 #term[data-color=Ubuntu]{--bg:#25131f;--base:#300a24;--bar:#403a3e;--fg:#fff4ee;--a:#ff925e;--m:#d6a9c9;--c:#a9e276;--line:#653252}
 #term body{display:grid;place-items:center;background:var(--bg);height:100dvh;min-height:0;padding:0;margin:0;font:16px/1.55 var(--mono);color:var(--fg)}
 #term .app{position:relative;display:flex;flex-direction:column;width:min(1060px,94vw);height:min(780px,90dvh);border:1px solid var(--line);border-radius:13px;box-shadow:0 22px 64px #0003;background:var(--base);overflow:hidden;--paper:var(--base);--ink:var(--fg);--mist:var(--m);--pixel:var(--mono)}
-#term .app[data-page=start]:not(.wide){height:min(568px,90dvh);width:min(920px,94vw)}
 #term .app.wide{height:100dvh;width:100vw;border-radius:0}
 #term .app *:not(svg,svg *){font-family:var(--mono);text-shadow:none;letter-spacing:normal}
 #term [hidden],#term :is(.outside,#theme-switch,.key,#scrollbar,.trainer-top,#start .screen-head,#start .screen-foot,#start .save-grid,#start .save-title){display:none!important}
@@ -71,7 +70,7 @@
 #term #post-form #body-preview{grid-column:2;grid-row:9;margin:0}
 }
 @media(max-width:759px){
-#term body .app,#term body .app[data-page=start]:not(.wide){height:100dvh;width:100vw;border-radius:0;border:0}
+#term body .app{height:100dvh;width:100vw;border-radius:0;border:0}
 #term .app :is(.mast,#statusline,.screen-head,.screen-foot){padding:9px 10px;gap:6px;font-size:12px}
 #term .app .surface,#term .app .menu-surface{padding:20px 14px;font-size:14px}
 #term .app #start .choice{grid-template-columns:1fr auto;padding:12px 0;border-bottom:1px solid var(--line)}
