@@ -75,7 +75,7 @@ function run(raw){
  if(cmd==='history')return print(historyList.join('\n'))
  if(cmd==='theme'){const t=arg?themes.find(t=>t.toLowerCase()===arg.toLowerCase()):themes[($('palette').selectedIndex+1)%4];if(t)theme(t);else print(themes.join(' / '));return}
  if(cmd==='clear'){app.classList.add('cleared');input.focus();return}
- if(['archive','notifications','stats'].includes(cmd)){if(!cloudOwner)return print('Owner access required.');if(cmd==='stats')return show('profile');return $(cmd==='archive'?'archive-open':'inbox-open').click()}
+ if(['archive','notifications','stats'].includes(cmd)){if(!cloudOwner)return print('Owner access required.');if(cmd==='stats'){show('profile');$('stats-open').click();return}return $(cmd==='archive'?'archive-open':'inbox-open').click()}
  if(cmd==='help')return print('pwd    cat .profile    Ctrl+C cancel    Ctrl+L clear\ncd journal / music / guestbook     cd ..    cd ~\nls    cat 0    cat about.md    cat changelog.txt\ngrep <text>    shuffle    neofetch    whoami\ntheme [modern|light|classic|ubuntu]    clear    history\nsudo login    vim    archive    notifications    stats\nTab completes · ↑ ↓ history · Esc closes')
  print('Command not found. Type help.')
 }

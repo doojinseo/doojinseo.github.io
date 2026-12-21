@@ -87,3 +87,13 @@
  #term .mast #inbox-count{position:absolute;top:3px;right:0;font-size:10px}
  #term .app .mast #palette{width:86px}
 }
+#term #profile #stats-open{border:1px solid var(--line);border-radius:6px;padding-inline:14px;font:14px var(--mono);color:var(--a)}
+#term #stats-dialog{width:min(540px,94vw);padding:20px;background:var(--base);border:1px solid var(--line);border-radius:10px;color:var(--fg);font:15px var(--mono);margin:auto}
+#stats-dialog::backdrop{background:#070b15aa}
+#term #stats-dialog #visitors{margin:0;padding:0;border:0}
+#term #stats-dialog :is(select,button){color:var(--a);background:var(--bar);font:14px var(--mono);border:1px solid var(--line);padding:8px;border-radius:5px;cursor:pointer}
+#term #stats-dialog>button{display:block;margin:16px 0 0 auto}
+#term #stats-dialog .visit-chart{height:138px;overflow-x:auto;gap:4px}
+#term #stats-dialog .visit-chart button{padding:0;border:none;background:linear-gradient(to top,var(--a) var(--amount),var(--bar) var(--amount))}
+#term #stats-dialog .visit-chart button:is(:hover,:focus){outline:2px solid var(--c);outline-offset:-2px}
+#term #stats-dialog #visitors p{font:13px/1.6 var(--mono);color:var(--fg)}

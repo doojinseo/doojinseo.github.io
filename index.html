@@ -398,7 +398,7 @@ html.night{color-scheme:dark;--ink:#e0ebe9;--paper:#192536;--line:#506776;--mist
 @font-face{font-family:BodyEnglish;src:local("Malgun Gothic"),local("Apple SD Gothic Neo"),local("AppleSDGothicNeo-Regular");unicode-range:U+0041-005A,U+0061-007A;size-adjust:105%;font-display:swap}
 .post-title,#dex .entry-title,#dex .preview-title,.comments .comment-content,.comments .comment-head strong,.comments .owner-mark,.comments .comment-head .owner-mark,.trainer-text,.trainer-data dd,.search-result strong,.archive-list summary{font-family:DGEnglish,var(--pixel)}
 .post-body{font-family:BodyEnglish,'Malgun Gothic','Apple SD Gothic Neo',sans-serif}
-</style><link rel="stylesheet" href="term.css?v=uniform1"><script src="term-marked.js"></script><script src="term-purify.js"></script><link rel="stylesheet" href="bash.css?v=compact1"><link rel="stylesheet" href="writing.css?v=code1"></head><body>
+</style><link rel="stylesheet" href="term.css?v=uniform1"><script src="term-marked.js"></script><script src="term-purify.js"></script><link rel="stylesheet" href="bash.css?v=stats1"><link rel="stylesheet" href="writing.css?v=code1"></head><body>
 <div class="app"><header class="mast"><a class="brand" href="#start" style="text-decoration:none">personal-blog</a><div id="theme-switch" role="group" aria-label="Color theme">
 <button type="button" data-theme="day" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M4 4l1 1m10 10 1 1M4 16l1-1M15 5l1-1"/></svg>DAY</button>
 <button type="button" data-theme="night" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.5 12A8 8 0 0 1 8 2.5 8 8 0 1 0 17.5 12Z"/></svg>NIGHT</button></div></header><div class="console"><main class="screen" id="screen">
@@ -557,6 +557,7 @@ musicInsert.onclick=()=>{const song=parseMusicURL(musicURLInput.value.trim());if
 
 ﻿// Add confirmed releases here. Unknown original publication date stays undated.
 const releaseLog=[
+ {id:'owner-stats',date:'2026-12-21',title:'About',detail:'Daily visitor charts now open in a separate Stats panel for the blog owner.'},
  {id:'writing-activity',date:'2026-12-21',title:'Writing Activity',detail:'About now shows a year of writing activity. Select a day to see how many posts went live.'},
  {id:'journal-navigation',date:'2026-12-21',title:'Journal',detail:'Post numbers start at 00 for the oldest entry. On mobile, the preview follows the center of the list as you scroll.'},
  {id:'inline-music',date:'2026-12-21',title:'Music',detail:'On mobile, the player opens just below the selected track.'},
@@ -1557,6 +1558,27 @@ function visit(){
 }
 visit();window.addEventListener('pageshow',visit);document.addEventListener('visibilitychange',visit);setInterval(visit,60000);
 let statsToken=0;
+const statsButton=make('button','Stats','text-button'),statsDialog=document.createElement('dialog');
+statsButton.type='button';statsButton.id='stats-open';statsButton.hidden=true;
+statsButton.setAttribute('aria-haspopup','dialog');
+document.querySelector('#profile .screen-head').append(statsButton);
+statsDialog.id='stats-dialog';statsDialog.setAttribute('aria-label','Visitor statistics');
+const closeStats=make('button','Close');
+closeStats.onclick=()=>statsDialog.close();
+statsDialog.append(stats,closeStats);document.body.append(statsDialog);
+statsDialog.onclose=()=>{statsToken++;stats.replaceChildren()};
+statsButton.onclick=()=>{
+ if(!cloudOwner||view!=='profile'||statsDialog.open)return;
+ statsDialog.showModal();refreshStats();
+};
+function syncStats(){
+ statsButton.hidden=!cloudOwner;
+ if(!cloudOwner||view!=='profile'){
+  if(statsDialog.open)statsDialog.close();
+  statsToken++;stats.replaceChildren();
+ }
+}
+syncStats();
 async function refreshStats(){
  const token=++statsToken;
  stats.hidden=!cloudOwner;
@@ -1567,10 +1589,10 @@ async function refreshStats(){
  try{
   const {data,error}=await cloudClient.rpc('blog_visitor_stats');
   if(token!==statsToken||!cloudOwner)return;
-  if(error?.code==='PGRST202'){stats.hidden=true;return}if(error||!data?.length)throw Error();
+  if(error||!data?.length)throw Error();
   const header=make('div',undefined,'visit-header'),days=make('select');days.setAttribute('aria-label','Visitor history');
   header.append(make('strong','Daily visitors'),days);
-  const graph=make('div',undefined,'visit-chart'),summary=make('p','Today '+data[0].visitors+'   ·   Yesterday '+data[1].visitors+'   ·   KST');
+  const graph=make('div',undefined,'visit-chart'),summary=make('p','Today '+data[0].visitors+'   ·   Yesterday '+(data[1]?.visitors??0)+'   ·   KST');
   function draw(){
    graph.replaceChildren();
    const subset=data.slice(0,Number(days.value)).reverse(),max=Math.max(1,...subset.map(d=>Number(d.visitors)));
@@ -1583,12 +1605,12 @@ async function refreshStats(){
    }
   }
   for(const size of [7,30])days.add(new Option(size+' days',size));
-  days.onchange=draw;draw();stats.replaceChildren(header,graph,summary);
+  days.onchange=()=>{draw();graph.scrollLeft=graph.scrollWidth};stats.replaceChildren(header,graph,summary);days.onchange();
  }catch{if(token===statsToken)stats.textContent='Visitor stats unavailable.'}
 }
-const prev=renderView;renderView=function(...args){prev(...args);if(view==='profile')refreshStats();if(view==='article')articleTools()};
-const oldUI=cloudUI;cloudUI=function(){oldUI();if(view==='article')articleTools();if(!cloudOwner||view==='profile')refreshStats();if(search.open)filter()};
-if(view==='article')articleTools();if(view==='profile')refreshStats();
+const prev=renderView;renderView=function(...args){prev(...args);syncStats();if(view==='article')articleTools()};
+const oldUI=cloudUI;cloudUI=function(){oldUI();if(view==='article')articleTools();syncStats();if(search.open)filter()};
+if(view==='article')articleTools();
 })();
 </script><script>
 (()=>{
@@ -1601,6 +1623,6 @@ if(view==='article')articleTools();if(view==='profile')refreshStats();
  for(const button of buttons)button.onclick=()=>{setTheme(button.dataset.theme);try{localStorage.setItem(key,button.dataset.theme)}catch{}};
  window.addEventListener('storage',e=>{if(e.key===key)setTheme(e.newValue==='night'?'night':'day')});
 })();
-</script><script src="bash.js?v=write1"></script><script src="writing.js"></script></body></html>
+</script><script src="bash.js?v=stats1"></script><script src="writing.js"></script></body></html>
 
 {% endraw %}
