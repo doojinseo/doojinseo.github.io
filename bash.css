@@ -56,4 +56,21 @@
  #term #dex #entries .entry{margin-inline:0;width:100%;box-sizing:border-box;grid-template-columns:3ch 12ch minmax(0,1fr)}
  #term #dex #entries .entry-title{min-width:0;overflow-wrap:anywhere}
  #term #dex .dex-list-wrap{min-width:0;overflow:hidden}
-}
+}#term #uptime{font:inherit;color:inherit;white-space:nowrap}
+#term #profile :is(.trainer-sprite,.photo-controls){display:none!important}
+#term #profile .trainer-row{display:flex;flex-direction:column;align-items:stretch;height:auto;width:100%;gap:22px}
+#term #profile .trainer-card{height:auto;max-height:none;width:100%;max-width:900px}
+#term #activity{--empty:color-mix(in srgb,var(--m) 18%,var(--base));min-width:0;font-size:12px;color:var(--m)}
+#activity header,#activity footer{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#term #activity header{font-size:15px;color:var(--a)}
+#activity .grass-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:10px 0}
+#activity .grass{display:grid;grid-template-columns:32px repeat(53,11px);grid-template-rows:18px repeat(7,11px);gap:3px;width:max-content;font-size:10px;line-height:11px}
+#activity .day,#activity i{display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--empty)}
+#activity .day{cursor:pointer}
+#activity .day:hover{outline:1px solid var(--fg)}
+#activity .level1,#activity i:nth-child(2){background:#166534}
+#activity .level2,#activity i:nth-child(3){background:#239745}
+#activity .level3,#activity i:nth-child(4){background:#42c462}
+#activity .level4,#activity i:nth-child(5){background:#88ed91}
+#activity footer span{display:flex;align-items:center;gap:3px}
+@media(max-width:759px){#term #activity{font-size:11px}#term #profile .trainer-row{min-width:0}}

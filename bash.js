@@ -26,7 +26,7 @@ for(const b of menu.children){
 }
 menu.insertAdjacentHTML('afterend','<p style="color:var(--m);font-size:13px;margin:12px 0">Click a file or type a command.</p>')
 const prompt='<b class="user"></b><span>:</span><strong>~</strong>$ '
-q('#start .menu-surface').insertAdjacentHTML('afterbegin','<div class="intro"><div>'+prompt+'cat .profile</div><div class="bio"><strong>Jinseo Doo</strong><span>Seoul, KR &nbsp; / &nbsp; since 2002.02.10</span></div><div>'+prompt+'ls -l</div></div>')
+q('#start .menu-surface').insertAdjacentHTML('afterbegin','<div class="intro"><div>'+prompt+'cat .profile</div><div class="bio"><strong>Jinseo Doo</strong><span>Seoul, KR &nbsp; / &nbsp; <span id="uptime"></span></span></div><div>'+prompt+'ls -l</div></div>')
 q('.console').insertAdjacentHTML('afterend','<div id="stdout" role="status" hidden></div><form id="shell"><label for="cmd">'+prompt+'</label><div id="line"><input id="cmd" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Command"><i></i></div></form><div id="statusline"><span id="normal">NORMAL</span><span id="path"></span><button id="help">help</button><span id="clock"></span></div>')
 
 $('help').onclick=()=>run('help')
@@ -55,7 +55,7 @@ function run(raw){
  out.hidden=true;app.classList.remove('cleared')
  if(!str)return
  if(cmd==='pwd')return print('/home/'+(cloudOwner?'jinseo':'guest')+({dex:'/journal',article:'/journal',jukebox:'/music',guestbook:'/guestbook'}[view]||''))
- if(str==='cat .profile')return print('Jinseo Doo\nSeoul, KR · since 2002.02.10')
+ if(str==='cat .profile')return print('Jinseo Doo\nSeoul, KR · '+uptimeText())
  if(cmd==='ls'){if(view==='dex'||arg==='journal')print(notes.map(n=>journalNumber(n)+'  '+n.date+'  '+n.title).join('\n')||'No posts');else if(view==='jukebox')print($('jukebox-list').innerText||'No tracks');else show('start');return}
  if(cmd==='cd'){const target=new Map([['','start'],['~','start'],['..',view==='article'?'dex':'start'],['journal','dex'],['music','jukebox'],['guestbook','guestbook']]).get(arg);if(target){show(target,false);input.focus({preventScroll:true});return}}
  if(cmd==='cat'){
@@ -69,7 +69,7 @@ function run(raw){
  if(cmd==='vim')return show('editor')
  if(str==='sudo login')return cloudOwner?print('Signed in as Jinseo.'):show('login')
  if(cmd==='whoami')return print(cloudOwner?'jinseo':'guest')
- if(cmd==='neofetch')return print('Jinseo Doo  /  Seoul, KR\nUptime   '+elapsedDays()+' days\nJournal  '+notes.length+' entries\nTheme    '+$('palette').value+'  •  JetBrains Mono + D2Coding')
+ if(cmd==='neofetch')return print('Jinseo Doo  /  Seoul, KR\n'+uptimeText()+'\nJournal  '+notes.length+' entries\nTheme    '+$('palette').value+'  •  JetBrains Mono + D2Coding')
  if(cmd==='history')return print(historyList.join('\n'))
  if(cmd==='theme'){const t=arg?themes.find(t=>t.toLowerCase()===arg.toLowerCase()):themes[($('palette').selectedIndex+1)%4];if(t)theme(t);else print(themes.join(' / '));return}
  if(cmd==='clear'){app.classList.add('cleared');input.focus();return}
@@ -116,4 +116,48 @@ window.addEventListener('keydown',e=>{
  const modal=document.querySelector('dialog[open]')
  if(e.key==='Escape'&&modal){e.preventDefault();e.stopImmediatePropagation();modal.close()}
 },true)
+})()
+function uptimeText(){return 'Uptime: '+elapsedDays().toLocaleString('en-US')+' days'}
+;(()=>{
+const panel=document.createElement('section')
+panel.id='activity'
+panel.innerHTML='<header>Writing activity <span></span></header><div class="grass-scroll" tabindex="0" aria-label="Writing activity by date"><div class="grass"></div></div><footer><output></output><span>Less <i></i><i></i><i></i><i></i><i></i> More</span></footer>'
+document.querySelector('#profile .trainer-row').prepend(panel)
+const grid=panel.querySelector('.grass'),scroller=grid.parentElement,detail=panel.querySelector('output')
+let lastDay='',dirty=true
+function renderActivity(){
+ const today=todayISO()
+ document.getElementById('uptime').textContent=uptimeText()
+ if(view!=='profile'||(!dirty&&today===lastDay))return
+ lastDay=today;dirty=false
+ const day=86400000,end=Date.parse(today),start=end-364*day,offset=new Date(start).getUTCDay()
+ const counts=new Map()
+ for(const p of notes)if(p.cloud&&p.status==='published')counts.set(p.iso,(counts.get(p.iso)||0)+1)
+ grid.replaceChildren()
+ let total=0,days=0
+ function cell(col,row,text){
+ const el=document.createElement('span')
+ el.style.gridArea=row+' / '+col;el.textContent=text;grid.append(el);return el
+ }
+ ;['Mon','Wed','Fri'].forEach((label,i)=>cell(1,3+i*2,label))
+ for(let n=0;n<365;n++){
+ const date=new Date(start+n*day),iso=date.toISOString().slice(0,10)
+ const col=2+Math.floor((n+offset)/7),row=2+date.getUTCDay()
+ if(date.getUTCDate()===1&&n<352)cell(col,1,date.toLocaleString('en-US',{timeZone:'UTC',month:'short'}))
+ const count=counts.get(iso)||0,el=cell(col,row,'')
+ total+=count;if(count)days++
+ el.className='day level'+Math.min(count,4)
+ el.title=iso+' · '+count+(count===1?' post':' posts')
+ el.setAttribute('aria-label',el.title)
+ el.onpointerenter=el.onclick=()=>detail.textContent=el.title
+ }
+ panel.querySelector('header span').textContent=total+(total===1?' post':' posts')
+ detail.textContent=days+(days===1?' active day':' active days')
+ requestAnimationFrame(()=>scroller.scrollLeft=scroller.scrollWidth)
+}
+window.addEventListener('shellposts',()=>{dirty=true;renderActivity()})
+new MutationObserver(renderActivity).observe(document.getElementById('profile'),{attributes:true,attributeFilter:['hidden']})
+setInterval(renderActivity,60000)
+document.addEventListener('visibilitychange',renderActivity)
+renderActivity()
 })()
