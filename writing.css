@@ -1,0 +1,48 @@
+﻿#term .app[data-page=editor]:not(.wide){width:min(1280px,96vw);height:96dvh}
+#term .app #editor .editor-surface{padding:16px 22px}
+#term #editor #post-form{width:100%;max-width:none;gap:12px;grid-template-columns:minmax(0,1fr)}
+#term #editor #writing{min-width:0;display:flex;flex-direction:column;gap:7px;background:var(--base)}
+#term #editor #writing .body-field:before{display:none}
+#term #editor #writing .term-split{min-height:0;gap:14px}
+#term #editor #writing .term-split>*{min-width:0;min-height:0;grid-area:auto;margin:0}
+#term #editor #writing :is(#edit-body,#body-preview){display:block;width:100%;height:max(430px,62dvh);max-height:none;min-height:0;padding:18px 22px;overflow:auto;box-sizing:border-box;line-height:1.85;border:1px solid var(--line);border-radius:6px}
+#term #editor #writing #edit-body{font:16px/1.85 var(--mono);resize:vertical;box-shadow:none}
+#term #editor #writing #edit-body:focus{outline:1px solid var(--a)}
+#term #editor #writing #body-preview[hidden]{display:none!important}
+#term #editor #formatting{display:flex;align-items:center;gap:3px;flex:none;overflow-x:auto;background:var(--bar);border-radius:6px;padding:4px;scrollbar-width:thin}
+#term #editor #formatting button{font:14px var(--mono);color:var(--fg);padding:0 10px;min-width:36px;min-height:36px;background:transparent;border:0;border-radius:4px;white-space:nowrap;flex:none;cursor:pointer}
+#term #editor #formatting button:is(:hover,[aria-pressed=true],[aria-expanded=true]){background:var(--base);color:var(--a);text-decoration:none}
+#term #editor #formatting [data-format=bold]{font-weight:bold;font-size:17px}
+#term #editor #formatting [data-format=italic]{font-style:italic}
+#term #editor #formatting [data-format=strike]{text-decoration:line-through}
+#term #editor #formatting [data-format=quote]{font:25px Georgia,serif}
+#term #writing output{font-size:12px;text-align:right;color:var(--m)}
+#term #editor #writing.focused{position:fixed;inset:0;z-index:1000;padding:12px max(12px,calc((100vw - 1300px)/2));height:100dvh;box-sizing:border-box}
+#term #editor #writing.focused .term-split{flex:1;grid-template-rows:minmax(0,1fr)}
+#term #editor #writing.focused :is(#body-preview,#edit-body){height:100%;resize:none}
+#term #editor #writing.focused .body-field{height:100%}
+#term .app .post-body blockquote{margin:1.6em 0;border-left:4px solid var(--a);padding:12px 1em;background:var(--bar)}
+#term .app .post-body blockquote,#term .app .post-body blockquote p{font-size:clamp(21px,2.2vw,29px);line-height:1.55;font-weight:500;word-break:keep-all;margin-block:1em;color:var(--fg)}
+#term .app .post-body blockquote p{margin:0}
+#term .app .post-body hr{border:0;border-top:1px solid var(--m);margin:2.2em 0}
+#term .app .post-body :is(ul,ol){padding-inline-start:1.6em}
+#term .app .post-body ul{list-style:disc}
+#term .app .post-body ol{list-style:decimal}
+@media(max-width:799px){
+ #term .app[data-page=editor]:not(.wide){width:100vw;height:100dvh}
+ #term .app #editor .editor-surface{padding:12px}
+ #term #editor #writing :is(#edit-body,#body-preview){padding:12px;height:58dvh}
+ #term #editor #writing.focused .term-split:has(#body-preview:not([hidden])){grid-template-rows:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:800px){
+ #term #editor #post-form{grid-template-columns:2fr 1fr}
+ #term #editor #post-form>label.field:first-child{grid-area:1/1}
+ #term #editor #post-form>label.field:nth-of-type(2){grid-area:1/2}
+ #term #editor #post-form>*{grid-column:1/-1}
+}
+#term .app:has(#writing.focused) #screen{container-type:normal;contain:none}
+#term .app:has(#writing.focused) :is(.console,#screen,#editor,.editor-surface){transform:none;filter:none;overflow:visible}
+#term .app:has(#writing.focused){overflow:visible}
+#term .app:has(#writing.focused) #editor .editor-surface{overflow:hidden}
+#term #editor #writing.focused{background:var(--base)}
+#term #editor #writing.focused #formatting{flex-wrap:wrap}

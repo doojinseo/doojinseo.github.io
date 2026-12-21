@@ -43,7 +43,7 @@ function sync(){
  $('path').textContent=path; q('#shell strong').textContent=path
 
  app.dataset.page=view
- if(view==='editor'&&photoPreview.hidden)$('toggle-body-preview').click()
+ if(view==='editor'&&!photoPreview.hidden)updateBodyPreview()
 }
 ﻿const old=renderView;renderView=function(...args){old(...args);out.hidden=true;app.classList.remove('cleared');sync()}
 new MutationObserver(sync).observe($('main-auth'),{childList:true,characterData:true})
