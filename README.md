@@ -1,28 +1,38 @@
-# #random-doo
+﻿# Jinseo Doo
 
-Personal blog: https://doojinseo.github.io
+[Open the blog](https://doojinseo.github.io/) · [Journal](https://doojinseo.github.io/#dex) · [About](https://doojinseo.github.io/#profile) · [Changelog](https://doojinseo.github.io/#logs)
 
-## Current deployment
+A personal journal for writing, photos and music. Browse by clicking a folder or typing a command at the prompt.
 
-The homepage is the reviewed v13 DP-inspired interface, with records, trainer card, log, and a local draft editor. `index.html` is self-contained (fonts and thumbnail assets included). Jekyll front matter disables the inherited layout for this page; the rest of the existing Jekyll site is preserved.
+## Explore
 
-**The editor saves only in the current browser. It does not publish to GitHub.** Drafts, photos and locally saved posts are not shared across devices. Use the export button to keep a copy. The seven built-in records are explicitly labeled examples. Comments are connected to Supabase. Owner-authenticated post publishing is not connected yet.
+| Command | What it opens |
+| --- | --- |
+| `cd journal` | Posts, search, tags and mobile reading mode |
+| `cat 0` | The oldest journal entry |
+| `cd music` | Tracks collected from public posts |
+| `cd guestbook` | The guestbook |
+| `cd dontpress` | A shared timer with one reset per browser every 24 hours |
+| `cat about.md` | Profile and a year of writing activity |
+| `cat changelog.txt` | Site updates, the first public post and every tenth post |
+| `theme` | Switch between Modern, Light, Classic and Ubuntu |
+| `help` | Available commands and keyboard shortcuts |
 
-Spotify and YouTube previews require the external service; playback can be restricted by the service.
+## Publishing
 
-## Deploy and restore
+The owner signs in with GitHub and opens the editor with `vim`. The editor supports Markdown, live previews, focus mode, image uploads, cover cropping and music embeds. Browser drafts are local. Published posts and attachments use the connected database and storage.
 
-GitHub Pages builds `main` from the repository root. The previous public site is preserved on `backup/before-v13-2026-11-10` and in Git history. Revert the v13 deployment commit to restore it.
+Readers can leave comments with a nickname and password. The owner can moderate comments and manage posts, notifications and visitor statistics. Database permissions enforce owner access.
 
-The local editable source and earlier mockup versions remain in `C:/Users/Jinseo/random-doo-preview` and were not uploaded. Editing `_posts/` still creates legacy Jekyll post pages; the new homepage does not yet load those posts automatically.
+## Repository
 
-## Assets
+- `index.html` contains the views, navigation, journal logic and release log.
+- `bash.js`, `bash.css` and `term.css` provide the terminal interface.
+- `writing.*`, `reading.*` and `press.*` handle the editor, mobile reading mode and shared timer.
+- `_posts/` contains legacy Jekyll pages. The current journal loads published entries from the database.
 
-DungGeunMo font: https://github.com/Dalgona/DungGeunMo (SIL Open Font License 1.1).
-Pok?mon is owned by its respective rights holders; this personal fan interface is unofficial.
+GitHub Pages builds the repository root on `main` with Jekyll. Revert a deployment commit to roll back the interface. Database content and storage have a separate lifecycle.
 
-## Comments (2026-12-20)
+## Credits
 
-Supabase-backed anonymous comments accept nickname, password and content. Deletion verifies the password on the server. Database tables and functions have been installed and tested; password hashes are never returned to the browser. The shipped key is a public publishable key, not an administrative secret. The refresh button has been removed; comments refresh after creation/deletion. Browser-local posts do not accept shared comments.
-
-The log records Database Connected and New Feature: Comments with nickname and password. Thumbnail selection from body photos and square cropping are also included in this update.
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), [D2Coding](https://github.com/naver/d2codingfont), [DungGeunMo](https://github.com/Dalgona/DungGeunMo), [Marked](https://github.com/markedjs/marked) and [DOMPurify](https://github.com/cure53/DOMPurify).
