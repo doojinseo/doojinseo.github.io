@@ -398,7 +398,7 @@ html.night{color-scheme:dark;--ink:#e0ebe9;--paper:#192536;--line:#506776;--mist
 @font-face{font-family:BodyEnglish;src:local("Malgun Gothic"),local("Apple SD Gothic Neo"),local("AppleSDGothicNeo-Regular");unicode-range:U+0041-005A,U+0061-007A;size-adjust:105%;font-display:swap}
 .post-title,#dex .entry-title,#dex .preview-title,.comments .comment-content,.comments .comment-head strong,.comments .owner-mark,.comments .comment-head .owner-mark,.trainer-text,.trainer-data dd,.search-result strong,.archive-list summary{font-family:DGEnglish,var(--pixel)}
 .post-body{font-family:BodyEnglish,'Malgun Gothic','Apple SD Gothic Neo',sans-serif}
-</style><link rel="stylesheet" href="term.css?v=uniform1"><script src="term-marked.js"></script><script src="term-purify.js"></script><link rel="stylesheet" href="bash.css?v=stats1"><link rel="stylesheet" href="writing.css?v=code1"></head><body>
+</style><link rel="stylesheet" href="term.css?v=uniform1"><script src="term-marked.js"></script><script src="term-purify.js"></script><link rel="stylesheet" href="bash.css?v=stats1"><link rel="stylesheet" href="writing.css?v=code1"><link rel="stylesheet" href="press.css"></head><body>
 <div class="app"><header class="mast"><a class="brand" href="#start" style="text-decoration:none">personal-blog</a><div id="theme-switch" role="group" aria-label="Color theme">
 <button type="button" data-theme="day" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M4 4l1 1m10 10 1 1M4 16l1-1M15 5l1-1"/></svg>DAY</button>
 <button type="button" data-theme="night" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.5 12A8 8 0 0 1 8 2.5 8 8 0 1 0 17.5 12Z"/></svg>NIGHT</button></div></header><div class="console"><main class="screen" id="screen">
@@ -427,7 +427,28 @@ html.night{color-scheme:dark;--ink:#e0ebe9;--paper:#192536;--line:#506776;--mist
 </form></div>
 <footer class="screen-foot"><button class="action" id="editor-back"><span class="key" aria-hidden="true">B</span>BACK</button><button class="action" type="submit" form="post-form" id="save-post"><span class="key" aria-hidden="true">A</span>Save entry</button></footer>
 </section>
-<section class="view" id="jukebox" hidden><header class="screen-head"><h1 class="head-title">MUSIC</h1><span id="song-count" class="head-side"></span></header><div class="surface inner-page" id="jukeb-page"><div id="jukebox-list"></div><div id="jukebox-player"></div></div><footer class="screen-foot"><button class="action" data-home><span class="key" aria-hidden="true">B</span>BACK</button></footer></section><section class="view" id="guestbook" hidden><header class="screen-head"><h1 class="head-title">GUESTBOOK</h1></header><div class="surface inner-page" id="guest-page"><div id="guest-wall"></div></div><footer class="screen-foot"><button class="action" data-home><span class="key" aria-hidden="true">B</span>BACK</button></footer></section></main></div><footer class="outside"><nav class="versions" aria-label="Preview version"><label for="version-picker">Preview</label><select id="version-picker" aria-label="Open earlier preview"><option value="v13.html" selected>v13</option><option value="v12.html">v12</option><option value="v11.html">v11</option><option value="v10.html">v10</option><option value="v9.html">v9</option><option value="v8.html">v8</option><option value="v7.html">v7</option><option value="v6.html">v6</option><option value="v5.html">v5</option><option value="v4.html">v4</option><option value="v3.html">v3</option><option value="v2.html">v2</option><option value="v1.html">v1</option></select></nav><button type="button" id="footer-log" aria-label="personal-blog · Open log">personal-blog</button></footer></div>
+<section class="view" id="jukebox" hidden><header class="screen-head"><h1 class="head-title">MUSIC</h1><span id="song-count" class="head-side"></span></header><div class="surface inner-page" id="jukeb-page"><div id="jukebox-list"></div><div id="jukebox-player"></div></div><footer class="screen-foot"><button class="action" data-home><span class="key" aria-hidden="true">B</span>BACK</button></footer></section><section class="view" id="guestbook" hidden><header class="screen-head"><h1 class="head-title">GUESTBOOK</h1></header><div class="surface inner-page" id="guest-page"><div id="guest-wall"></div></div><footer class="screen-foot"><button class="action" data-home><span class="key" aria-hidden="true">B</span>BACK</button></footer></section><section id="dontpress" class="view" hidden>
+<header class="screen-head"><h1 class="head-title">DON'T PRESS</h1><span id="dp-status">Connecting?</span></header>
+<div class="surface dp-page">
+<div class="dp-grid">
+<section class="dp-left">
+<div class="dp-caption">TIME SINCE LAST RESET</div>
+<div id="dp-time">--:--:--</div>
+<p id="dp-last">One clock shared by everyone.</p>
+<form id="dp-form">
+<label>Nickname<input name="nickname" maxlength="20" required placeholder="Your name" autocomplete="nickname"></label>
+<label>Message<input name="message" maxlength="120" required placeholder="Leave a public note" autocomplete="off"></label>
+<button id="dp-button" disabled>DON'T PRESS</button>
+<small>One reset per browser every 24 hours. Your name and message will be public.</small>
+<div id="dp-notice" role="status"></div>
+</form>
+</section>
+<section><h2>Longest run</h2><div id="dp-record">?</div>
+<h2>Most resets</h2><div id="dp-leaders"></div><p id="dp-me"></p></section>
+</div>
+<section><h2>Recent resets</h2><div id="dp-feed"></div></section>
+</div>
+<footer class="screen-foot"><button class="action" data-home>BACK</button><span>UTC +09:00</span></footer></section></main></div><footer class="outside"><nav class="versions" aria-label="Preview version"><label for="version-picker">Preview</label><select id="version-picker" aria-label="Open earlier preview"><option value="v13.html" selected>v13</option><option value="v12.html">v12</option><option value="v11.html">v11</option><option value="v10.html">v10</option><option value="v9.html">v9</option><option value="v8.html">v8</option><option value="v7.html">v7</option><option value="v6.html">v6</option><option value="v5.html">v5</option><option value="v4.html">v4</option><option value="v3.html">v3</option><option value="v2.html">v2</option><option value="v1.html">v1</option></select></nav><button type="button" id="footer-log" aria-label="personal-blog · Open log">personal-blog</button></footer></div>
 <script>
 ﻿function parseMusicURL(value){
  const song=parseMusicBase(value);
@@ -557,6 +578,7 @@ musicInsert.onclick=()=>{const song=parseMusicURL(musicURLInput.value.trim());if
 
 ﻿// Add confirmed releases here. Unknown original publication date stays undated.
 const releaseLog=[
+ {id:'dontpress',date:'2026-12-21',title:"Don't Press",detail:'One shared timer, a wall of messages and a leaderboard. How long can everyone hold out?'},
  {id:'owner-stats',date:'2026-12-21',title:'About',detail:'Daily visitor charts now open in a separate Stats panel for the blog owner.'},
  {id:'writing-activity',date:'2026-12-21',title:'Writing Activity',detail:'About now shows a year of writing activity. Select a day to see how many posts went live.'},
  {id:'journal-navigation',date:'2026-12-21',title:'Journal',detail:'Post numbers start at 00 for the oldest entry. On mobile, the preview follows the center of the list as you scroll.'},
@@ -782,7 +804,7 @@ choices.forEach((b,i)=>{b.onfocus=()=>selectMenu(i);b.onpointerenter=()=>selectM
 entries.addEventListener('wheel',e=>{if(nativeList.matches)return;e.preventDefault();if(Math.abs(e.deltaY)<1||Date.now()-lastWheel<100)return;lastWheel=Date.now();select(selected+(e.deltaY>0?1:-1));beep()},{passive:false});entries.addEventListener('pointerdown',e=>{if(!nativeList.matches&&e.pointerType==='touch')touchStart=e.clientY});entries.addEventListener('pointerup',e=>{if(touchStart===null)return;const d=touchStart-e.clientY;touchStart=null;if(Math.abs(d)>24){lastSwipe=Date.now();select(selected+Math.sign(d)*Math.max(1,Math.round(Math.abs(d)/65)))}});entries.addEventListener('pointercancel',()=>touchStart=null);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();goBack(view==='article'?'dex':'start');return}if(e.target.matches('input,select,textarea'))return;if(view==='start'&&['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const step=e.key==='ArrowDown'?1:-1;let next=menuSelected+step;while(choices[next]?.hidden)next+=step;if(choices[next])selectMenu(next);choices[menuSelected].focus({preventScroll:true});beep()}else if(view==='start'&&e.key==='Enter'&&!e.target.matches('button,a')){e.preventDefault();activate(choices[menuSelected].dataset.action)}else if(view==='dex'&&['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();select(e.key==='Home'?0:e.key==='End'?notes.length-1:selected+(e.key==='ArrowDown'?1:-1));entries.children[selected].focus({preventScroll:true});beep()}else if(view==='dex'&&e.key==='Enter'&&e.target.classList.contains('entry')){e.preventDefault();read()}});
 const NAV_APP='random-doo.navigation.v1';
-const NAV_VIEWS=new Set(['start','dex','article','editor','profile','logs','login','jukebox','guestbook']);
+const NAV_VIEWS=new Set(['start','dex','article','editor','profile','logs','login','jukebox','guestbook','dontpress']);
 let navigationReady=false;
 function navigationSnapshot(next=view,depth=history.state?.app===NAV_APP?history.state.depth:0){return {app:NAV_APP,depth:Number.isInteger(depth)?depth:0,view:next,noteId:notes[selected]?.id||null,menu:menuSelected,scroll:next==='article'?document.getElementById('reader').scrollTop:next==='editor'?document.querySelector('.editor-surface').scrollTop:0}}
 function navigationHash(state){return '#'+state.view+(state.view==='article'&&state.noteId?'/'+encodeURIComponent(state.noteId):'')}
@@ -1623,6 +1645,6 @@ if(view==='article')articleTools();
  for(const button of buttons)button.onclick=()=>{setTheme(button.dataset.theme);try{localStorage.setItem(key,button.dataset.theme)}catch{}};
  window.addEventListener('storage',e=>{if(e.key===key)setTheme(e.newValue==='night'?'night':'day')});
 })();
-</script><script src="bash.js?v=stats1"></script><script src="writing.js"></script></body></html>
+</script><script src="bash.js?v=press1"></script><script src="writing.js"></script><script src="press.js"></script></body></html>
 
 {% endraw %}

@@ -14,9 +14,9 @@ function theme(t){
 }
 theme(localStorage.getItem('bash.color'))
 $('palette').onchange=e=>theme(e.target.value)
-const labels={continue:['journal/','Posts & photos'],profile:['about.md','Profile'],jukebox:['music/','Listening history'],guestbook:['guestbook/','Leave a message'],editor:['write.md','New post'],logs:['changelog.txt','Site updates']}
+const labels={dontpress:['dontpress/','One shared timer'],continue:['journal/','Posts & photos'],profile:['about.md','Profile'],jukebox:['music/','Listening history'],guestbook:['guestbook/','Leave a message'],editor:['write.md','New post'],logs:['changelog.txt','Site updates']}
 const menu=q('.start-menu')
-menu.insertAdjacentHTML('beforeend','<button class="choice" data-action="logs"></button>')
+menu.insertAdjacentHTML('beforeend','<button class="choice" data-action="dontpress"></button><button class="choice" data-action="logs"></button>')
 menu.append(q('[data-action=profile]'),q('[data-action=logs]'),q('[data-action=editor]'))
 for(const b of menu.children){
  const [name,info]=labels[b.dataset.action],dir=name.endsWith('/')
@@ -33,7 +33,7 @@ q('.console').insertAdjacentHTML('afterend','<div id="stdout" role="status" hidd
 $('help').onclick=()=>run('help')
 const input=$('cmd'),out=$('stdout'),historyList=[]
 let pos=0
-const paths={start:'~',dex:'~/journal',article:'~/journal',profile:'~/about.md',guestbook:'~/guestbook',jukebox:'~/music',logs:'~/changelog.txt',editor:'~/write.md',login:'~/login'}
+const paths={dontpress:'~/dontpress',start:'~',dex:'~/journal',article:'~/journal',profile:'~/about.md',guestbook:'~/guestbook',jukebox:'~/music',logs:'~/changelog.txt',editor:'~/write.md',login:'~/login'}
 function sync(){
  const path=paths[view]||'~'
  host.textContent=(cloudOwner?'jinseo':'guest')+'@jinseo: '
@@ -50,16 +50,16 @@ new MutationObserver(sync).observe($('main-auth'),{childList:true,characterData:
 sync()
 function time(){$('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'})+' KST'}
 time();setInterval(time,30000)
-const commands=['pwd','cat .profile','ls','cd journal','cd music','cd guestbook','cd ..','cd ~','cat about.md','cat changelog.txt','cat 0','grep ','shuffle','neofetch','vim','sudo login','theme','clear','help','whoami','history','archive','notifications','stats']
+const commands=['pwd','cat .profile','ls','cd journal','cd music','cd guestbook','cd dontpress','cd ..','cd ~','cat about.md','cat changelog.txt','cat 0','grep ','shuffle','neofetch','vim','sudo login','theme','clear','help','whoami','history','archive','notifications','stats']
 function print(t){out.textContent=t;out.hidden=false;out.scrollTop=0}
 function run(raw){
  const str=raw.trim(),[cmd,...rest]=str.split(/\s+/),arg=rest.join(' ').replace(/\/$/,'').replace(/^~\//,'')
  out.hidden=true;app.classList.remove('cleared')
  if(!str)return
- if(cmd==='pwd')return print('/home/'+(cloudOwner?'jinseo':'guest')+({dex:'/journal',article:'/journal',jukebox:'/music',guestbook:'/guestbook'}[view]||''))
+ if(cmd==='pwd')return print('/home/'+(cloudOwner?'jinseo':'guest')+({dex:'/journal',article:'/journal',jukebox:'/music',guestbook:'/guestbook',dontpress:'/dontpress'}[view]||''))
  if(str==='cat .profile')return print('Jinseo Doo\nSeoul, KR · '+uptimeText())
  if(cmd==='ls'){if(view==='dex'||arg==='journal')print(notes.map(n=>journalNumber(n)+'  '+n.date+'  '+n.title).join('\n')||'No posts');else if(view==='jukebox')print($('jukebox-list').innerText||'No tracks');else show('start');return}
- if(cmd==='cd'){const target=new Map([['','start'],['~','start'],['..',view==='article'?'dex':'start'],['journal','dex'],['music','jukebox'],['guestbook','guestbook']]).get(arg);if(target){show(target,false);input.focus({preventScroll:true});return}}
+ if(cmd==='cd'){const target=new Map([['','start'],['~','start'],['..',view==='article'?'dex':'start'],['journal','dex'],['music','jukebox'],['guestbook','guestbook'],['dontpress','dontpress']]).get(arg);if(target){show(target,false);input.focus({preventScroll:true});return}}
  if(cmd==='cat'){
  if(arg==='about.md')return show('profile')
  if(arg==='changelog.txt')return show('logs')
@@ -76,7 +76,7 @@ function run(raw){
  if(cmd==='theme'){const t=arg?themes.find(t=>t.toLowerCase()===arg.toLowerCase()):themes[($('palette').selectedIndex+1)%4];if(t)theme(t);else print(themes.join(' / '));return}
  if(cmd==='clear'){app.classList.add('cleared');input.focus();return}
  if(['archive','notifications','stats'].includes(cmd)){if(!cloudOwner)return print('Owner access required.');if(cmd==='stats'){show('profile');$('stats-open').click();return}return $(cmd==='archive'?'archive-open':'inbox-open').click()}
- if(cmd==='help')return print('pwd    cat .profile    Ctrl+C cancel    Ctrl+L clear\ncd journal / music / guestbook     cd ..    cd ~\nls    cat 0    cat about.md    cat changelog.txt\ngrep <text>    shuffle    neofetch    whoami\ntheme [modern|light|classic|ubuntu]    clear    history\nsudo login    vim    archive    notifications    stats\nTab completes · ↑ ↓ history · Esc closes')
+ if(cmd==='help')return print('pwd    cat .profile    Ctrl+C cancel    Ctrl+L clear\ncd journal / music / guestbook / dontpress     cd ..    cd ~\nls    cat 0    cat about.md    cat changelog.txt\ngrep <text>    shuffle    neofetch    whoami\ntheme [modern|light|classic|ubuntu]    clear    history\nsudo login    vim    archive    notifications    stats\nTab completes · ↑ ↓ history · Esc closes')
  print('Command not found. Type help.')
 }
 function cursor(){q('#line i').style.left=input.value.length+'ch'}
