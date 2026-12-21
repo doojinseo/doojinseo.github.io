@@ -417,7 +417,10 @@ if(matchMedia('(max-width:759px)').matches && performance.getEntriesByType('navi
   }));
  },{once:true});
 }
-</script><style>@media(max-width:759px){html#term,#term body{margin:0;height:100dvh;min-height:0;overflow:clip}}</style></head><body>
+</script><style>@media(max-width:759px){
+html#term,#term body{margin:0;height:100dvh;min-height:0;overflow-x:clip;overflow-y:visible;overscroll-behavior-y:auto}
+#term .app .surface,#term #dex #entries{overscroll-behavior-y:auto}
+}</style></head><body>
 <div class="app"><header class="mast"><a class="brand" href="#start" style="text-decoration:none">personal-blog</a><div id="theme-switch" role="group" aria-label="Color theme">
 <button type="button" data-theme="day" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M4 4l1 1m10 10 1 1M4 16l1-1M15 5l1-1"/></svg>DAY</button>
 <button type="button" data-theme="night" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.5 12A8 8 0 0 1 8 2.5 8 8 0 1 0 17.5 12Z"/></svg>NIGHT</button></div></header><div class="console"><main class="screen" id="screen">

@@ -413,7 +413,10 @@ if(matchMedia('(max-width:759px)').matches && performance.getEntriesByType('navi
   }));
  },{once:true});
 }
-</script><style>@media(max-width:759px){html#term,#term body{margin:0;height:100dvh;min-height:0;overflow:clip}}</style></head><body><div class="app" data-page="article">
+</script><style>@media(max-width:759px){
+html#term,#term body{margin:0;height:100dvh;min-height:0;overflow-x:clip;overflow-y:visible;overscroll-behavior-y:auto}
+#term .app .surface,#term #dex #entries{overscroll-behavior-y:auto}
+}</style></head><body><div class="app" data-page="article">
 <header class="mast"><a class="brand" href="./">~/journal</a><span>Reading preview</span></header>
 <div class="console"><main id="screen" class="screen"><section id="article" class="view">
 <header class="screen-head"><h1 class="head-title">JOURNAL</h1><span>PREVIEW</span></header>
