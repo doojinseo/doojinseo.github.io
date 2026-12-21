@@ -1417,7 +1417,7 @@ setInterval(()=>{if(active&&!document.hidden)load()},60000);
  });
  function choose(track){
   if(selectedURL===track.song.url&&player.childElementCount)return;
-  position.textContent=String([...songs.children].indexOf(track.button)+1).padStart(2,'0')+' / '+String(songs.children.length).padStart(2,'0');
+  position.textContent=track.number+' / '+String(songs.children.length).padStart(2,'0');
   selectedURL=track.song.url;
   player.style.setProperty('--after-track',track.button.style.order);
   for(const btn of songs.children)btn.setAttribute('aria-pressed',String(btn===track.button));
@@ -1452,10 +1452,17 @@ setInterval(()=>{if(active&&!document.hidden)load()},60000);
     if(!line.trim().startsWith('https://'))continue;
     const song=parseMusicURL(line.trim());if(!song)continue;
     if(!tracks.has(song.url))tracks.set(song.url,{song,posts:[]});
-    const t=tracks.get(song.url);if(!t.posts.includes(note))t.posts.push(note)
+    const t=tracks.get(song.url);
+    if(!t.posts.includes(note)){
+     t.posts.push(note);
+     const order=journalNumber(note);
+     if(t.first===undefined||order<t.first){t.first=order;t.offset=note.body.indexOf(line)}
+    }
    }
   }
-  const key=JSON.stringify([...tracks].map(([url,t])=>[url,t.song.artist,t.song.trackTitle,t.posts.map(p=>[p.id,p.title])]));
+  [...tracks.values()].sort((a,b)=>a.first-b.first||a.offset-b.offset)
+   .forEach((t,i)=>{t.number=String(i).padStart(2,'0')});
+  const key=JSON.stringify([...tracks].map(([url,t])=>[url,t.number,t.song.artist,t.song.trackTitle,t.posts.map(p=>[p.id,p.title])]));
   if(key===lastKey&&player.childElementCount)return;
   lastKey=key;songs.replaceChildren();player.replaceChildren();
   controls.hidden=tracks.size<2;
@@ -1465,8 +1472,8 @@ setInterval(()=>{if(active&&!document.hidden)load()},60000);
   for(const track of tracks.values()){
    const note=track.posts[0],btn=make('button',undefined,'track'),art=make('span','♪','cover'),img=make('img'),text=make('span');
    img.alt='';img.referrerPolicy='no-referrer';img.hidden=true;img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;if(note.image)img.src=note.image;
-   art.append(img);text.append(make('small',String(++num).padStart(2,'0')+' · '+track.song.service),make('strong',trackName(track.song)));
-   btn.style.order=String(num*2);btn.append(art,text);btn.onclick=()=>{
+   art.append(img);text.append(make('small',track.number+' · '+track.song.service),make('strong',trackName(track.song)));
+   btn.style.order=String(++num*2);btn.append(art,text);btn.onclick=()=>{
     choose(track);
     if(matchMedia('(max-width:759px)').matches){
      const bounds=pane.getBoundingClientRect(), row=btn.getBoundingClientRect();
