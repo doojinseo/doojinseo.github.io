@@ -1042,8 +1042,36 @@ collectNotes=function(){notes=[...cloudPosts,...localPosts];if(!notes.some(post=
 const renderArticleBeforeCloud=renderArticle;renderArticle=function(){renderArticleBeforeCloud();const n=notes[selected];if(n?.cloud){document.getElementById('post-notice').textContent=n.status==='draft'?'Private draft':'Published entry'}cloudUI()};
 async function loadCloudPosts(){const generation=++cloudGeneration,previous=notes[selected]?.id,route=!cloudInitialLoaded?initialCloudRoute:routeFromHash();const {data,error}=await cloudClient.from('blog_posts').select('*').neq('status','archived').order('post_date',{ascending:false}).limit(1000);if(error)throw error;const records=await Promise.all(data.map(async p=>{for(const a of p.attachments||[])if(a.path)cloudMedia.set(a.id,a.path);return {id:p.id,cloud:true,custom:true,tags:p.tags||[],pinned:p.status==='published'&&!!p.pinned,status:p.status,title:p.title,body:p.body,iso:p.post_date,date:p.post_date.replaceAll('-','.'),updated:p.updated_at,created:Date.parse(p.created_at),image:p.thumbnail_path?await cloudImageURL(p.thumbnail_path).catch(()=>''):'',attachments:p.attachments||[],thumbnail_path:p.thumbnail_path}}));if(generation!==cloudGeneration)return;cloudPosts=records;collectNotes();if(view==="logs")renderLogs();window.dispatchEvent(new Event("shellposts"));renderEntries();const firstList=!cloudInitialLoaded&&view!=='article'&&route.view!=='article';
 let index=firstList?0:notes.findIndex(n=>n.id===(route.noteId||previous));selected=index>=0?index:0;select(selected);if(!cloudInitialLoaded&&route.view==='article'&&index>=0){cloudInitialLoaded=true;show('article',true,'replace')}else if((view==='article'||routeFromHash().view==='article')&&index<0)show('dex',false,'replace');else if(view==='article')renderArticle();cloudInitialLoaded=true;cloudUI();}
-async function refreshCloudAuth(){const {data:{session}}=await cloudClient.auth.getSession();cloudSessionPresent=!!session;cloudOwner=false;if(session){const {data:userData,error:userError}=await cloudClient.auth.getUser();if(userError)throw userError;const identity=userData.user?.identities?.find(i=>i.provider==='github');if(identity?.provider_id==='51051250'||String(identity?.identity_data?.sub)==='51051250'){const {data,error}=await cloudClient.rpc('blog_is_owner');if(error)throw error;cloudOwner=data===true}}
- cloudUI();cloudStatus.textContent=cloudOwner?'Logged in as Jinseo. Entries and photos will be saved.':session?'This account cannot publish. Log in with the owner account.':'Log in with GitHub to publish. Drafts are saved in this browser.';await loadCloudPosts();}
+let loginDenied=false,authQueue=Promise.resolve();
+function refreshCloudAuth(){
+ const task=authQueue.then(checkCloudSession);
+ authQueue=task.catch(()=>{});
+ return task;
+}
+async function checkCloudSession(){
+ const {data:{session}}=await cloudClient.auth.getSession();
+ cloudSessionPresent=!!session;
+ cloudOwner=false;
+ if(session){
+  const {data:userData,error:userError}=await cloudClient.auth.getUser();
+  if(userError)throw userError;
+  const identity=userData.user?.identities?.find(i=>i.provider==='github');
+  if(identity?.provider_id==='51051250'||String(identity?.identity_data?.sub)==='51051250'){
+   const {data,error}=await cloudClient.rpc('blog_is_owner');
+   if(error)throw error;
+   cloudOwner=data===true;
+  }
+  loginDenied=!cloudOwner;
+  if(loginDenied){
+   setWriterIntent(false);
+   cloudEditing=null;
+   cloudSigned.clear();
+   const {error}=await cloudClient.auth.signOut({scope:'local'}).catch(error=>({error}));
+   cloudSessionPresent=!!error;
+   show('login',true,'replace');
+  }
+ }
+ cloudUI();cloudStatus.textContent=cloudOwner?'Logged in as Jinseo. Entries and photos will be saved.':loginDenied?'Permission denied.':'Log in with GitHub to publish. Drafts are saved in this browser.';await loadCloudPosts();}
 cloudLogin.onclick=async()=>{if(!cloudClient)return;flushDraft();cloudLogin.disabled=true;try{const redirect=new URL(location.pathname,location.origin);const {error}=await cloudClient.auth.signInWithOAuth({provider:'github',options:{redirectTo:redirect.href}});if(error)throw error}catch(e){cloudStatus.textContent='Could not start login. Check your connection.';cloudLogin.disabled=false}};
 cloudLogout.onclick=async()=>{flushDraft();cloudLogout.disabled=true;try{const {error}=await cloudClient.auth.signOut();if(error)throw error;cloudEditing=null;cloudSigned.clear();await refreshCloudAuth()}catch{cloudStatus.textContent='Could not log out. Try again.'}finally{cloudLogout.disabled=false}};
 async function uploadCloudImage(path,blob){
@@ -1086,7 +1114,7 @@ cloudEdit.onclick=async()=>{const n=notes[selected];if(!cloudOwner||!n?.cloud)re
 document.getElementById('cancel-cloud-edit').onclick=()=>{cloudEditing=null;form.reset();document.getElementById('edit-date').value=todayISO();bodyAttachments=[];editorImage='';renderBodyPhotoList();updateImagePreview();flushDraft();cloudUI()};
 (async()=>{try{const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.120.1');cloudClient=createClient(COMMENTS_URL,COMMENTS_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});cloudClient.auth.onAuthStateChange(()=>{setTimeout(()=>refreshCloudAuth().catch(e=>{cloudStatus.textContent=cloudError(e);cloudUI()}),0)});await refreshCloudAuth()}catch(e){cloudStatus.textContent=cloudError(e);cloudUI()}})();
 
-const loginView=document.createElement('section');loginView.className='view';loginView.id='login';loginView.hidden=true;loginView.innerHTML='<header class="screen-head"><h1 class="head-title">NEW POST</h1><time class="head-side" id="post-day" aria-label="Post date"></time></header><div class="surface login-surface"><div class="login-content"><h2>Before you begin</h2><p>Log in as the owner to write an entry.</p><button type="button" id="login-github-button">Log in with GitHub</button><p id="login-message" role="status">Checking login…</p></div></div><footer class="screen-foot"><button type="button" class="action" id="login-back"><span class="key" aria-hidden="true">B</span>BACK</button><span></span></footer>';
+const loginView=document.createElement('section');loginView.className='view';loginView.id='login';loginView.hidden=true;loginView.innerHTML='<header class="screen-head"><h1 class="head-title">NEW POST</h1><time class="head-side" id="post-day" aria-label="Post date"></time></header><div class="surface login-surface"><div class="login-content"><h2>$ sudo login</h2><p>Owner access only.<br>You can leave comments without logging in.</p><button type="button" id="login-github-button">Sign in with GitHub</button><p id="login-message" role="status">Checking login…</p></div></div><footer class="screen-foot"><button type="button" class="action" id="login-back"><span class="key" aria-hidden="true">B</span>BACK</button><span></span></footer>';
 document.getElementById('screen').append(loginView);NAV_VIEWS.add('login');
 const loginButton=document.getElementById('login-github-button'),loginMessage=document.getElementById('login-message');
 function setWriterIntent(value){try{if(value)sessionStorage.setItem('random-doo.writer-intent','1');else sessionStorage.removeItem('random-doo.writer-intent')}catch{}}
@@ -1097,16 +1125,16 @@ const mainAuth=document.getElementById('main-auth');
 mainAuth.onclick=async()=>{
  setWriterIntent(false);
  if(cloudSessionPresent){await cloudLogout.onclick();cloudLogout.disabled=false}
- else if(cloudClient)await cloudLogin.onclick();
- else show('login');
+ else {loginDenied=false;syncLoginScreen();show('login')}
+
 };
 function syncLoginScreen(){
  mainAuth.textContent=cloudSessionPresent?'LOG OUT':'LOG IN';if(cloudOwner){const ownerLabel=document.createElement('span');ownerLabel.className='shell-host';ownerLabel.textContent='Jinseo \u00b7 ';mainAuth.prepend(ownerLabel)}
  mainAuth.disabled=cloudLogin.disabled;
 loginButton.disabled=!cloudClient||cloudLogin.disabled;const message=cloudStatus.textContent;
-loginMessage.textContent=/^(Checking login|Could not start login|Could not log out|This account)/.test(message)?message:!cloudClient?'Check your login connection.':'';loginButton.textContent=cloudSessionPresent&&!cloudOwner?'Use another GitHub account':'Log in with GitHub'}
-loginButton.onclick=async()=>{setWriterIntent(true);if(cloudSessionPresent&&!cloudOwner){try{const {error}=await cloudClient.auth.signOut();if(error)throw error}catch{loginMessage.textContent='Could not log out. Try again.';return}}await cloudLogin.onclick();syncLoginScreen()};
-document.getElementById('login-back').onclick=()=>{setWriterIntent(false);goBack('start')};
+loginMessage.textContent=loginDenied?(cloudSessionPresent?"Permission denied. Could not log out. Try again.":"Permission denied."):/^(Checking login|Could not start login|Could not log out)/.test(message)?message:!cloudClient?'Check your login connection.':'';loginButton.textContent=cloudSessionPresent&&!cloudOwner?'Use another GitHub account':'Sign in with GitHub'}
+loginButton.onclick=async()=>{loginDenied=false;if(cloudSessionPresent&&!cloudOwner){try{const {error}=await cloudClient.auth.signOut();if(error)throw error}catch{loginMessage.textContent='Could not log out. Try again.';return}}await cloudLogin.onclick();syncLoginScreen()};
+document.getElementById('login-back').onclick=()=>{loginDenied=false;setWriterIntent(false);goBack('start')};
 const cloudUIBeforeLogin=cloudUI;cloudUI=function(){cloudUIBeforeLogin();syncLoginScreen();if(cloudOwner&&(view==='login'||hasWriterIntent())){setWriterIntent(false);show('editor',true,'replace')}else if(!cloudOwner&&view==='editor')show('login',true,'replace')};
 new MutationObserver(syncLoginScreen).observe(cloudStatus,{childList:true,subtree:true,characterData:true});new MutationObserver(syncLoginScreen).observe(cloudLogin,{attributes:true,attributeFilter:['disabled']});
 if((view==='editor'&&!cloudOwner)||view==='login')show('login',false,'replace');syncLoginScreen();
