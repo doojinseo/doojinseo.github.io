@@ -74,3 +74,8 @@
 #activity .level4,#activity i:nth-child(5){background:#88ed91}
 #activity footer span{display:flex;align-items:center;gap:3px}
 @media(max-width:759px){#term #activity{font-size:11px}#term #profile .trainer-row{min-width:0}}
+
+@media(max-width:759px){
+ #term .mast .shell-host{display:none}
+ #term .app .mast .brand{flex:1 0 max-content}
+}

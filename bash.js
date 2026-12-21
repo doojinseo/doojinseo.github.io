@@ -1,7 +1,8 @@
 ﻿;(()=>{
 const $=id=>document.getElementById(id), q=s=>document.querySelector(s),root=document.documentElement,app=q('.app')
 root.id='term'
-q('.brand').textContent='~/home'
+const brand=q('.brand'),host=document.createElement('span')
+host.className='shell-host'
 q('.mast').insertAdjacentHTML('beforeend','<select id="palette" aria-label="Theme"><option>Modern</option><option>Light</option><option>Classic</option><option>Ubuntu</option></select><button id="expand" aria-label="Maximize or restore" title="Maximize or restore">⛶</button>')
 q('.mast').append($('main-auth'))
 $('expand').onclick=()=>{app.classList.toggle('wide');window.dispatchEvent(new Event('resize'))}
@@ -35,7 +36,8 @@ let pos=0
 const paths={start:'~',dex:'~/journal',article:'~/journal',profile:'~/about.md',guestbook:'~/guestbook',jukebox:'~/music',logs:'~/changelog.txt',editor:'~/write.md',login:'~/login'}
 function sync(){
  const path=paths[view]||'~'
- q('.brand').textContent=(cloudOwner?'jinseo':'guest')+'@jinseo: '+path
+ host.textContent=(cloudOwner?'jinseo':'guest')+'@jinseo: '
+ brand.replaceChildren(host,path)
  
  for(const b of document.querySelectorAll('.user'))b.textContent=(cloudOwner?'jinseo':'guest')+'@jinseo'
  $('path').textContent=path; q('#shell strong').textContent=path
