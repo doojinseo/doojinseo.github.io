@@ -1,6 +1,6 @@
 ﻿# Jinseo Doo
 
-[Open the blog](https://doojinseo.github.io/) · [Journal](https://doojinseo.github.io/#dex) · [About](https://doojinseo.github.io/#profile) · [Changelog](https://doojinseo.github.io/#logs)
+[Open the blog](https://doojinseo.github.io/) · [Journal](https://doojinseo.github.io/#dex) · [About](https://doojinseo.github.io/#profile) · [system.log](https://doojinseo.github.io/#logs)
 
 A personal journal for writing, photos and music. Browse by clicking a folder or typing a command at the prompt.
 
@@ -14,7 +14,7 @@ A personal journal for writing, photos and music. Browse by clicking a folder or
 | `cd guestbook` | The guestbook |
 | `cd dontpress` | A shared timer with one reset per browser every 24 hours |
 | `cat about.md` | Profile and a year of writing activity |
-| `cat changelog.txt` | Site updates, the first public post and every tenth post |
+| `cat system.log` | Site updates, the first public post and every tenth post |
 | `theme` | Switch between Modern, Light, Classic and Ubuntu |
 | `help` | Available commands and keyboard shortcuts |
 
