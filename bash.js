@@ -47,7 +47,7 @@ new MutationObserver(sync).observe($('main-auth'),{childList:true,characterData:
 sync()
 function time(){$('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'})+' KST'}
 time();setInterval(time,30000)
-const commands=['pwd','cat .profile','ls','cd journal','cd music','cd guestbook','cd ..','cd ~','cat about.md','cat changelog.txt','cat 1','grep ','shuffle','neofetch','vim','sudo login','theme','clear','help','whoami','history','archive','notifications','stats']
+const commands=['pwd','cat .profile','ls','cd journal','cd music','cd guestbook','cd ..','cd ~','cat about.md','cat changelog.txt','cat 0','grep ','shuffle','neofetch','vim','sudo login','theme','clear','help','whoami','history','archive','notifications','stats']
 function print(t){out.textContent=t;out.hidden=false;out.scrollTop=0}
 function run(raw){
  const str=raw.trim(),[cmd,...rest]=str.split(/\s+/),arg=rest.join(' ').replace(/\/$/,'').replace(/^~\//,'')
@@ -55,13 +55,13 @@ function run(raw){
  if(!str)return
  if(cmd==='pwd')return print('/home/'+(cloudOwner?'jinseo':'guest')+({dex:'/journal',article:'/journal',jukebox:'/music',guestbook:'/guestbook'}[view]||''))
  if(str==='cat .profile')return print('Jinseo Doo\nSeoul, KR · since 2002.02.10')
- if(cmd==='ls'){if(view==='dex'||arg==='journal')print(notes.map((n,i)=>(i+1)+'  '+n.date+'  '+n.title).join('\n')||'No posts');else if(view==='jukebox')print($('jukebox-list').innerText||'No tracks');else show('start');return}
+ if(cmd==='ls'){if(view==='dex'||arg==='journal')print(notes.map(n=>journalNumber(n)+'  '+n.date+'  '+n.title).join('\n')||'No posts');else if(view==='jukebox')print($('jukebox-list').innerText||'No tracks');else show('start');return}
  if(cmd==='cd'){const target=new Map([['','start'],['~','start'],['..',view==='article'?'dex':'start'],['journal','dex'],['music','jukebox'],['guestbook','guestbook']]).get(arg);if(target){show(target,false);input.focus({preventScroll:true});return}}
  if(cmd==='cat'){
  if(arg==='about.md')return show('profile')
  if(arg==='changelog.txt')return show('logs')
- if(/^[0-9]+$/.test(arg)&&notes[+arg-1]){select(+arg-1);return read()}
- return print('File not found. Try cat 1 or cat about.md.')
+ if(/^[0-9]+$/.test(arg)){const i=notes.findIndex(n=>journalNumber(n)===Number(arg));if(i>=0){select(i);return read()}}
+ return print('File not found. Try cat 0 or cat about.md.')
  }
  if(cmd==='grep'){ $('find-post').click();$('search-text').value=arg;$('search-text').dispatchEvent(new Event('input'));return}
  if(cmd==='shuffle')return $('random-post').click()
@@ -73,7 +73,7 @@ function run(raw){
  if(cmd==='theme'){const t=arg?themes.find(t=>t.toLowerCase()===arg.toLowerCase()):themes[($('palette').selectedIndex+1)%4];if(t)theme(t);else print(themes.join(' / '));return}
  if(cmd==='clear'){app.classList.add('cleared');input.focus();return}
  if(['archive','notifications','stats'].includes(cmd)){if(!cloudOwner)return print('Owner access required.');if(cmd==='stats')return show('profile');return $(cmd==='archive'?'archive-open':'inbox-open').click()}
- if(cmd==='help')return print('pwd    cat .profile    Ctrl+C cancel    Ctrl+L clear\ncd journal / music / guestbook     cd ..    cd ~\nls    cat 1    cat about.md    cat changelog.txt\ngrep <text>    shuffle    neofetch    whoami\ntheme [modern|light|classic|ubuntu]    clear    history\nsudo login    vim    archive    notifications    stats\nTab completes · ↑ ↓ history · Esc closes')
+ if(cmd==='help')return print('pwd    cat .profile    Ctrl+C cancel    Ctrl+L clear\ncd journal / music / guestbook     cd ..    cd ~\nls    cat 0    cat about.md    cat changelog.txt\ngrep <text>    shuffle    neofetch    whoami\ntheme [modern|light|classic|ubuntu]    clear    history\nsudo login    vim    archive    notifications    stats\nTab completes · ↑ ↓ history · Esc closes')
  print('Command not found. Type help.')
 }
 function cursor(){q('#line i').style.left=input.value.length+'ch'}
