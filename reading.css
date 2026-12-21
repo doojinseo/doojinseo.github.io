@@ -1,7 +1,12 @@
 @media(max-width:759px){
  #term .app[data-page="article"]>.console{position:absolute;inset:0;height:100%;width:100%}
  #term .app[data-page="article"]>:is(.mast,#shell,#stdout,#statusline){position:relative;z-index:3;background:var(--bar)}
- #term .app[data-page="article"]>.mast{margin-bottom:auto}
+ #term .app[data-page="article"]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto}
+ #term .app[data-page="article"]>.mast{grid-row:1}
+ #term .app[data-page="article"]>#stdout{grid-row:3;max-height:30dvh}
+ #term .app[data-page="article"]>#shell{grid-row:4}
+ #term .app[data-page="article"]>#statusline{grid-row:5}
+ #term .app[data-page="article"]>.console{grid-area:1/1/-1/-1}
  #term .app[data-page="article"]>#shell{background:var(--base)}
  #term .app[data-page="article"] #article>:is(.screen-head,.screen-foot){position:absolute;left:0;right:0;z-index:2;background:var(--base)}
  #term .app[data-page="article"] #article>.screen-head{top:var(--reader-head,44px)}
@@ -36,4 +41,8 @@
 @media(max-width:759px) and (prefers-reduced-motion:no-preference){
  #term .app[data-page="article"] #article #reader{transition:clip-path 80ms ease-out}
  #term .app.reading[data-page="article"] #article #reader{transition:clip-path 100ms ease-out 170ms}
+}
+@media(max-width:759px){
+ #term .app[data-page="article"]>.mast{padding:0 6px;height:44px;min-height:44px}
+ #term .app[data-page="article"] #article>:is(.screen-head,.screen-foot){padding-block:2px}
 }
