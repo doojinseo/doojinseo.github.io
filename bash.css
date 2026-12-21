@@ -50,3 +50,10 @@
  #term .app #statusline{gap:2px;font-size:10px}
  #term .app .mast:has(#inbox-open:not([hidden])) .brand{flex-basis:100%;line-height:44px}
 }
+
+@media(max-width:759px){
+ #term #dex #entries{overflow-x:hidden;overflow-y:auto;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;overflow-anchor:none}
+ #term #dex #entries .entry{margin-inline:0;width:100%;box-sizing:border-box;grid-template-columns:3ch 12ch minmax(0,1fr)}
+ #term #dex #entries .entry-title{min-width:0;overflow-wrap:anywhere}
+ #term #dex .dex-list-wrap{min-width:0;overflow:hidden}
+}
