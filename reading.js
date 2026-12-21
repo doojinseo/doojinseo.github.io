@@ -31,3 +31,20 @@
   }
  },true)
 })()
+;(()=>{
+ const app=document.querySelector('.app')
+ const bars=['.mast','#article .screen-head','#article .screen-foot','#stdout','#shell','#statusline'].map(s=>app.querySelector(s))
+ function measure(){
+  if(app.dataset.page!=='article'||!matchMedia('(max-width:759px)').matches)return
+  const [mast,header,footer,output,shell,status]=bars.map(b=>b?.offsetHeight||0)
+  const bottom=output+shell+status
+  for(const [key,h] of Object.entries({head:mast,top:mast+header,bottom,foot:bottom+footer})){
+   app.style.setProperty('--reader-'+key,h+'px')
+  }
+ }
+ const resize=new ResizeObserver(measure)
+ for(const b of bars)if(b)resize.observe(b)
+ new MutationObserver(measure).observe(app,{attributes:true,attributeFilter:['data-page']})
+ window.addEventListener('resize',measure)
+ measure()
+})()

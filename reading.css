@@ -1,7 +1,29 @@
-﻿@media(max-width:759px){
- #term .app.reading[data-page="article"] :is(.mast,#article .screen-head,#article .screen-foot,#stdout,#shell,#statusline){display:none!important}
- #term .app.reading #reader{
-  padding-top:max(16px,env(safe-area-inset-top));
-  padding-bottom:max(24px,env(safe-area-inset-bottom));
+@media(max-width:759px){
+ #term .app[data-page="article"]>.console{position:absolute;inset:0;height:100%;width:100%}
+ #term .app[data-page="article"]>:is(.mast,#shell,#stdout,#statusline){position:relative;z-index:3;background:var(--bar)}
+ #term .app[data-page="article"]>.mast{margin-bottom:auto}
+ #term .app[data-page="article"]>#shell{background:var(--base)}
+ #term .app[data-page="article"] #article>:is(.screen-head,.screen-foot){position:absolute;left:0;right:0;z-index:2;background:var(--base)}
+ #term .app[data-page="article"] #article>.screen-head{top:var(--reader-head,44px)}
+ #term .app[data-page="article"] #article>.screen-foot{bottom:var(--reader-bottom,88px)}
+ #term .app[data-page="article"] #reader{
+  padding-top:calc(var(--reader-top,90px) + 18px);
+  padding-bottom:calc(var(--reader-foot,138px) + 20px);
+  scroll-padding-block:var(--reader-top,90px) var(--reader-foot,138px);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+ }
+ #term #reader #post-body h2{display:block;height:auto;max-height:none;line-height:1.5;word-break:keep-all;overflow:visible;margin:1.2em 0 .55em}
+ #term .app.reading[data-page="article"] :is(.mast,#article .screen-head,#article .screen-foot,#stdout,#shell,#statusline){
+  visibility:hidden;pointer-events:none
+ }
+}
+@media(max-width:759px) and (prefers-reduced-motion:no-preference){
+ #term .app[data-page="article"] :is(.mast,#article .screen-head,#article .screen-foot,#stdout,#shell,#statusline){
+  opacity:1;
+  transition:opacity 180ms ease-out,visibility 0s;
+ }
+ #term .app.reading[data-page="article"] :is(.mast,#article .screen-head,#article .screen-foot,#stdout,#shell,#statusline){
+  opacity:0;
+  transition:opacity 260ms ease-in-out,visibility 0s linear 260ms;
  }
 }
