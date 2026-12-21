@@ -1,0 +1,7 @@
+﻿@media(max-width:759px){
+ #term .app.reading[data-page="article"] :is(.mast,#article .screen-head,#article .screen-foot,#stdout,#shell,#statusline){display:none!important}
+ #term .app.reading #reader{
+  padding-top:max(16px,env(safe-area-inset-top));
+  padding-bottom:max(24px,env(safe-area-inset-bottom));
+ }
+}
