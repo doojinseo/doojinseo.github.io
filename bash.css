@@ -21,3 +21,35 @@
  #term #jukeb-page .track{flex:none}
  #term #jukeb-page .track[aria-pressed=true]{background:var(--bar);box-shadow:inset 3px 0 var(--a)}
 }
+
+#shell-toggle{display:none}
+@media(max-width:759px){
+ #term #profile .trainer-card{width:100%;padding:0;margin:0;height:auto}
+ #term #profile .trainer-row{display:flex;flex-direction:column;align-items:center;gap:18px}
+ #term #profile .trainer-sprite{width:104px;height:104px;border-radius:10px}
+ #term #profile .trainer-data{display:grid;width:100%;margin:0;grid-template-columns:auto 1fr;gap:8px 12px}
+ #term #profile .trainer-data :is(dt,dd):nth-of-type(2){grid-column:1/-1}
+ #term #profile .trainer-data dd{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;min-width:0;margin:0;text-align:left;line-height:1.6}
+ #term #profile .trainer-data dt:nth-of-type(2){margin-top:6px}
+ #term #profile .trainer-data dd:nth-of-type(2){margin-bottom:6px}
+ #term .shell-folded :is(#shell,#stdout){display:none!important}
+ #term #shell-toggle{display:block;background:none;color:var(--a);border:none;font:14px var(--mono);padding:0}
+ #term .app #statusline,#term .app .mast{padding:0 8px;gap:4px}
+ #term .app #statusline{padding-bottom:env(safe-area-inset-bottom)}
+ #term #path,#term .mast .brand{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ #term .app .mast .brand{display:block;line-height:44px;padding:0}
+ #term #clock{white-space:nowrap}
+ #term body :is(input,textarea,select,[contenteditable=true]),#term .app #shell #line #cmd,#term .app .mast #palette{font-size:16px!important}
+ #term body :is(button,select,.media-button,.brand,summary,input[type=button],input[type=submit]){min-width:44px!important;min-height:44px!important;box-sizing:border-box}
+ #term .app #palette{width:90px}
+ #term .app #shell{font-size:16px;padding:6px 12px}
+ #term .app #shell #cmd{height:44px}
+ #term #line i{top:12px}
+ #term .app :is(.screen-foot,.screen-head){padding-block:2px}
+ #term #profile .trainer-data dt{align-self:center}
+ #term .app #main-auth{line-height:1.25}
+}
+@media(max-width:379px){
+ #term .app #statusline{gap:2px;font-size:10px}
+ #term .app .mast:has(#inbox-open:not([hidden])) .brand{flex-basis:100%;line-height:44px}
+}
