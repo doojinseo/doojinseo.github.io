@@ -25,10 +25,10 @@ for(const b of menu.children){
  b.insertAdjacentHTML('beforeend','<small>'+(dir?'drwxr-xr-x':'-rw-r--r--')+'</small><b class="'+(dir?'dir':'')+'">'+name+'</b><span>'+info+'</span>')
  b.setAttribute('aria-label',name);b.onclick=()=>activate(b.dataset.action)
 }
-menu.insertAdjacentHTML('afterend','<p style="color:var(--m);font-size:13px;margin:12px 0">Click a file or type a command.</p>')
+
 const prompt='<b class="user"></b><span>:</span><strong>~</strong>$ '
 q('#start .menu-surface').insertAdjacentHTML('afterbegin','<div class="intro"><div>'+prompt+'cat .profile</div><div class="bio"><strong>Jinseo Doo</strong><span>Seoul, KR &nbsp; / &nbsp; <span id="uptime"></span></span></div><div>'+prompt+'ls -l</div></div>')
-q('.console').insertAdjacentHTML('afterend','<div id="stdout" role="status" hidden></div><form id="shell"><label for="cmd">'+prompt+'</label><div id="line"><input id="cmd" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Command"><i></i></div></form><div id="statusline"><span id="normal">NORMAL</span><span id="path"></span><button id="help">help</button><span id="clock"></span></div>')
+q('.console').insertAdjacentHTML('afterend','<div id="stdout" role="status" hidden></div><p id="command-hint">Click a file or type a command.</p><form id="shell"><label for="cmd">'+prompt+'</label><div id="line"><input id="cmd" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Command"><i></i></div></form><div id="statusline"><span id="normal">NORMAL</span><span id="path"></span><button id="help">help</button><span id="clock"></span></div>')
 
 $('help').onclick=()=>run('help')
 const input=$('cmd'),out=$('stdout'),historyList=[]

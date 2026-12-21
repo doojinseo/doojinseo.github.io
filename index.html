@@ -420,7 +420,11 @@ if(matchMedia('(max-width:759px)').matches && performance.getEntriesByType('navi
 </script><style>@media(max-width:759px){
 html#term,#term body{margin:0;height:100dvh;min-height:0;overflow-x:clip;overflow-y:visible;overscroll-behavior-y:auto}
 #term .app .surface,#term #dex #entries{overscroll-behavior-y:auto}
-}</style></head><body>
+}</style><style>
+#command-hint{display:none}
+#term .app[data-page=start]:not(.cleared) #command-hint{display:block;margin:0;padding:6px 32px 0;color:var(--m);font-size:13px}
+@media(max-width:759px){#term .app[data-page=start]:not(.cleared) #command-hint{padding:4px 12px 0}}
+</style></head><body>
 <div class="app"><header class="mast"><a class="brand" href="#start" style="text-decoration:none">personal-blog</a><div id="theme-switch" role="group" aria-label="Color theme">
 <button type="button" data-theme="day" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M4 4l1 1m10 10 1 1M4 16l1-1M15 5l1-1"/></svg>DAY</button>
 <button type="button" data-theme="night" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.5 12A8 8 0 0 1 8 2.5 8 8 0 1 0 17.5 12Z"/></svg>NIGHT</button></div></header><div class="console"><main class="screen" id="screen">
@@ -1699,6 +1703,6 @@ if(view==='article')articleTools();
  for(const button of buttons)button.onclick=()=>{setTheme(button.dataset.theme);try{localStorage.setItem(key,button.dataset.theme)}catch{}};
  window.addEventListener('storage',e=>{if(e.key===key)setTheme(e.newValue==='night'?'night':'day')});
 })();
-</script><script src="bash.js?v=press1"></script><script src="writing.js"></script><script src="press.js?v=theme1"></script><script src="reading.js?v=stable2"></script></body></html>
+</script><script src="bash.js?v=hint2"></script><script src="writing.js"></script><script src="press.js?v=theme1"></script><script src="reading.js?v=stable2"></script></body></html>
 
 {% endraw %}
