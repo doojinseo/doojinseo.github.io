@@ -6,7 +6,7 @@
  try{
   key=localStorage.getItem(keyName)||crypto.randomUUID()
   localStorage.setItem(keyName,key)
-  name.value=localStorage.getItem('blog.press.name')||''
+  name.value=localStorage.getItem('blog.press.name')||'anonymous'
  }catch{key=null}
  const pad=n=>String(n).padStart(2,'0')
  function duration(ms){
