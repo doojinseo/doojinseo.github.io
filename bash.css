@@ -15,3 +15,9 @@
 #term #start .start-menu .choice span:not([hidden]){grid-column:2}
 #term #start .start-menu .choice:is(:hover,:focus-visible)::before{left:5px}
 }
+@media(max-width:759px){
+ #term #jukeb-page #jukebox-list{display:contents}
+ #term #jukeb-page #jukebox-player{order:calc(var(--after-track,0) + 1);flex:none}
+ #term #jukeb-page .track{flex:none}
+ #term #jukeb-page .track[aria-pressed=true]{background:var(--bar);box-shadow:inset 3px 0 var(--a)}
+}

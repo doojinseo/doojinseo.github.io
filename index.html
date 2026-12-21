@@ -398,7 +398,7 @@ html.night{color-scheme:dark;--ink:#e0ebe9;--paper:#192536;--line:#506776;--mist
 @font-face{font-family:BodyEnglish;src:local("Malgun Gothic"),local("Apple SD Gothic Neo"),local("AppleSDGothicNeo-Regular");unicode-range:U+0041-005A,U+0061-007A;size-adjust:105%;font-display:swap}
 .post-title,#dex .entry-title,#dex .preview-title,.comments .comment-content,.comments .comment-head strong,.comments .owner-mark,.comments .comment-head .owner-mark,.trainer-text,.trainer-data dd,.search-result strong,.archive-list summary{font-family:DGEnglish,var(--pixel)}
 .post-body{font-family:BodyEnglish,'Malgun Gothic','Apple SD Gothic Neo',sans-serif}
-</style><link rel="stylesheet" href="term.css"><script src="term-marked.js"></script><script src="term-purify.js"></script><link rel="stylesheet" href="bash.css?v=list1"></head><body>
+</style><link rel="stylesheet" href="term.css"><script src="term-marked.js"></script><script src="term-purify.js"></script><link rel="stylesheet" href="bash.css?v=music2"></head><body>
 <div class="app"><header class="mast"><a class="brand" href="#start" style="text-decoration:none">personal-blog</a><div id="theme-switch" role="group" aria-label="Color theme">
 <button type="button" data-theme="day" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M4 4l1 1m10 10 1 1M4 16l1-1M15 5l1-1"/></svg>DAY</button>
 <button type="button" data-theme="night" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.5 12A8 8 0 0 1 8 2.5 8 8 0 1 0 17.5 12Z"/></svg>NIGHT</button></div></header><div class="console"><main class="screen" id="screen">
@@ -1352,6 +1352,7 @@ setInterval(()=>{if(active&&!document.hidden)load()},60000);
   if(selectedURL===track.song.url&&player.childElementCount)return;
   position.textContent=String([...songs.children].indexOf(track.button)+1).padStart(2,'0')+' / '+String(songs.children.length).padStart(2,'0');
   selectedURL=track.song.url;
+  player.style.setProperty('--after-track',track.button.style.order);
   for(const btn of songs.children)btn.setAttribute('aria-pressed',String(btn===track.button));
   const widget=musicPlayer(track.song);
   widget.querySelector('iframe').loading='eager';
@@ -1398,7 +1399,15 @@ setInterval(()=>{if(active&&!document.hidden)load()},60000);
    const note=track.posts[0],btn=make('button',undefined,'track'),art=make('span','♪','cover'),img=make('img'),text=make('span');
    img.alt='';img.referrerPolicy='no-referrer';img.hidden=true;img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;if(note.image)img.src=note.image;
    art.append(img);text.append(make('small',String(++num).padStart(2,'0')+' · '+track.song.service),make('strong',trackName(track.song)));
-   btn.append(art,text);btn.onclick=()=>choose(track);track.button=btn;songs.append(btn);artwork(track)
+   btn.style.order=String(num*2);btn.append(art,text);btn.onclick=()=>{
+    choose(track);
+    if(matchMedia('(max-width:759px)').matches){
+     const bounds=pane.getBoundingClientRect(), row=btn.getBoundingClientRect();
+     const overflow=player.getBoundingClientRect().bottom-bounds.bottom+10;
+     const offset=row.top-bounds.top-8;
+     if(offset<0||overflow>0)pane.scrollTop+=Math.min(offset,overflow>0?overflow:0);
+    }
+   };track.button=btn;songs.append(btn);artwork(track)
   }
   choose(tracks.get(selectedURL)||tracks.values().next().value)
  }
