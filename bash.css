@@ -22,7 +22,6 @@
  #term #jukeb-page .track[aria-pressed=true]{background:var(--bar);box-shadow:inset 3px 0 var(--a)}
 }
 
-#shell-toggle{display:none}
 @media(max-width:759px){
  #term #profile .trainer-card{width:100%;padding:0;margin:0;height:auto}
  #term #profile .trainer-row{display:flex;flex-direction:column;align-items:center;gap:18px}
@@ -32,8 +31,6 @@
  #term #profile .trainer-data dd{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;min-width:0;margin:0;text-align:left;line-height:1.6}
  #term #profile .trainer-data dt:nth-of-type(2){margin-top:6px}
  #term #profile .trainer-data dd:nth-of-type(2){margin-bottom:6px}
- #term .shell-folded :is(#shell,#stdout){display:none!important}
- #term #shell-toggle{display:block;background:none;color:var(--a);border:none;font:14px var(--mono);padding:0}
  #term .app #statusline,#term .app .mast{padding:0 8px;gap:4px}
  #term .app #statusline{padding-bottom:env(safe-area-inset-bottom)}
  #term #path,#term .mast .brand{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -42,7 +39,7 @@
  #term body :is(input,textarea,select,[contenteditable=true]),#term .app #shell #line #cmd,#term .app .mast #palette{font-size:16px!important}
  #term body :is(button,select,.media-button,.brand,summary,input[type=button],input[type=submit]){min-width:44px!important;min-height:44px!important;box-sizing:border-box}
  #term .app #palette{width:90px}
- #term .app #shell{font-size:16px;padding:6px 12px}
+ #term .app #shell{font-size:16px;padding:0 12px}
  #term .app #shell #cmd{height:44px}
  #term #line i{top:12px}
  #term .app :is(.screen-foot,.screen-head){padding-block:2px}

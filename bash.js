@@ -29,31 +29,7 @@ const prompt='<b class="user"></b><span>:</span><strong>~</strong>$ '
 q('#start .menu-surface').insertAdjacentHTML('afterbegin','<div class="intro"><div>'+prompt+'cat .profile</div><div class="bio"><strong>Jinseo Doo</strong><span>Seoul, KR &nbsp; / &nbsp; since 2002.02.10</span></div><div>'+prompt+'ls -l</div></div>')
 q('.console').insertAdjacentHTML('afterend','<div id="stdout" role="status" hidden></div><form id="shell"><label for="cmd">'+prompt+'</label><div id="line"><input id="cmd" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Command"><i></i></div></form><div id="statusline"><span id="normal">NORMAL</span><span id="path"></span><button id="help">help</button><span id="clock"></span></div>')
 
-const mobileShell=matchMedia('(max-width:759px)')
-const toggle=document.createElement('button')
-toggle.type='button'
-toggle.id='shell-toggle'
-toggle.setAttribute('aria-controls','shell stdout')
-$('help').before(toggle)
-let folded=localStorage.getItem('bash.folded')==='1'
-function updateShell(){
- const closed=mobileShell.matches&&folded
- app.classList.toggle('shell-folded',closed)
- toggle.textContent=closed?'>_ +':'>_ ?'
- toggle.title=closed?'Show terminal':'Hide terminal'
- toggle.setAttribute('aria-label',toggle.title)
- toggle.setAttribute('aria-expanded',String(!closed))
- if(closed)app.classList.remove('cleared')
-}
-function foldShell(value){
- folded=value
- localStorage.setItem('bash.folded',value?'1':'0')
- updateShell()
-}
-toggle.onclick=()=>foldShell(!folded)
-mobileShell.addEventListener('change',updateShell)
-updateShell()
-$('help').onclick=()=>{if(mobileShell.matches&&folded)foldShell(false);run('help')}
+$('help').onclick=()=>run('help')
 const input=$('cmd'),out=$('stdout'),historyList=[]
 let pos=0
 const paths={start:'~',dex:'~/journal',article:'~/journal',profile:'~/about.md',guestbook:'~/guestbook',jukebox:'~/music',logs:'~/changelog.txt',editor:'~/write.md',login:'~/login'}
@@ -96,7 +72,7 @@ function run(raw){
  if(cmd==='neofetch')return print('Jinseo Doo  /  Seoul, KR\nUptime   '+elapsedDays()+' days\nJournal  '+notes.length+' entries\nTheme    '+$('palette').value+'  •  JetBrains Mono + D2Coding')
  if(cmd==='history')return print(historyList.join('\n'))
  if(cmd==='theme'){const t=arg?themes.find(t=>t.toLowerCase()===arg.toLowerCase()):themes[($('palette').selectedIndex+1)%4];if(t)theme(t);else print(themes.join(' / '));return}
- if(cmd==='clear'){if(mobileShell.matches&&folded)foldShell(false);app.classList.add('cleared');input.focus();return}
+ if(cmd==='clear'){app.classList.add('cleared');input.focus();return}
  if(['archive','notifications','stats'].includes(cmd)){if(!cloudOwner)return print('Owner access required.');if(cmd==='stats')return show('profile');return $(cmd==='archive'?'archive-open':'inbox-open').click()}
  if(cmd==='help')return print('pwd    cat .profile    Ctrl+C cancel    Ctrl+L clear\ncd journal / music / guestbook     cd ..    cd ~\nls    cat 0    cat about.md    cat changelog.txt\ngrep <text>    shuffle    neofetch    whoami\ntheme [modern|light|classic|ubuntu]    clear    history\nsudo login    vim    archive    notifications    stats\nTab completes · ↑ ↓ history · Esc closes')
  print('Command not found. Type help.')
@@ -126,7 +102,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowUp'||e.key==='ArrowDown'){
  e.preventDefault();e.stopImmediatePropagation();const list=[...menu.querySelectorAll('button:not([hidden])')],i=list.indexOf(document.activeElement)
  list[i<0?0:(i+(e.key==='ArrowUp'?list.length-1:1))%list.length].focus()
- }else if(e.key.length===1&&e.key!==' '){if(mobileShell.matches&&folded)foldShell(false);input.focus()}
+ }else if(e.key.length===1&&e.key!==' '){input.focus()}
 },true)
 if(!localStorage.getItem('bash.boot')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  localStorage.setItem('bash.boot','yes');app.insertAdjacentHTML('beforeend','<div id="boot">[ OK ] mounting ~/journal<br>[ OK ] starting shell…</div>');setTimeout(()=>$('boot')?.remove(),850)
